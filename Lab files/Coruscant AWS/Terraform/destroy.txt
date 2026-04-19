@@ -1,0 +1,1032 @@
+[0m[1mdata.aws_ami.amazon_linux_2023: Reading...[0m[0m
+[0m[1maws_vpc.imperial_vpcs["The-Arsenal"]: Refreshing state... [id=vpc-0ce91e97516300fa7][0m
+[0m[1maws_vpc.imperial_vpcs["The-Training-Grounds"]: Refreshing state... [id=vpc-05e6177eed9a8eec4][0m
+[0m[1maws_vpc.imperial_vpcs["The-Vault"]: Refreshing state... [id=vpc-06d19b7c4d0b1d901][0m
+[0m[1maws_vpc.imperial_vpcs["The-Bridge"]: Refreshing state... [id=vpc-038fab8e6b8424086][0m
+[0m[1maws_vpc.imperial_vpcs["The-Sanitizer"]: Refreshing state... [id=vpc-058b76a3bef02699f][0m
+[0m[1maws_vpc.imperial_vpcs["The-Outer-Rim"]: Refreshing state... [id=vpc-03a0e214aed5c399b][0m
+[0m[1maws_iam_role.ssm_role: Refreshing state... [id=Imperial-SSM-Role][0m
+[0m[1mdata.aws_region.current: Reading...[0m[0m
+[0m[1mdata.aws_region.current: Read complete after 0s [id=ap-south-2][0m
+[0m[1mdata.aws_ami.amazon_linux_2023: Read complete after 1s [id=ami-0411ab208c7da4382][0m
+[0m[1maws_vpc_peering_connection.bridge_to_training: Refreshing state... [id=pcx-008d33efa0ecfd732][0m
+[0m[1maws_subnet.imperial_subnets["The-Vault"]: Refreshing state... [id=subnet-0c5139c99e72e15cd][0m
+[0m[1maws_security_group.imperial_sg["The-Arsenal"]: Refreshing state... [id=sg-07db8f409883a3bf9][0m
+[0m[1maws_security_group.imperial_sg["The-Bridge"]: Refreshing state... [id=sg-00412fdf61a0d557d][0m
+[0m[1maws_security_group.imperial_sg["The-Outer-Rim"]: Refreshing state... [id=sg-0ae1fbac5694c4210][0m
+[0m[1maws_security_group.imperial_sg["The-Training-Grounds"]: Refreshing state... [id=sg-0f53913aa42ce9d83][0m
+[0m[1maws_security_group.imperial_sg["The-Vault"]: Refreshing state... [id=sg-0bf1261d0c06870f6][0m
+[0m[1maws_security_group.imperial_sg["The-Sanitizer"]: Refreshing state... [id=sg-00142b8dfaf2b1e1a][0m
+[0m[1maws_subnet.imperial_subnets["The-Outer-Rim"]: Refreshing state... [id=subnet-057fdac07ad6d6f76][0m
+[0m[1maws_subnet.imperial_subnets["The-Arsenal"]: Refreshing state... [id=subnet-026252e4ca4b7bf4c][0m
+[0m[1maws_subnet.imperial_subnets["The-Bridge"]: Refreshing state... [id=subnet-06eb283627f8ea8c5][0m
+[0m[1maws_subnet.imperial_subnets["The-Training-Grounds"]: Refreshing state... [id=subnet-04460a5f2dafef4fb][0m
+[0m[1maws_subnet.imperial_subnets["The-Sanitizer"]: Refreshing state... [id=subnet-0fccddc6a2b8a22f0][0m
+[0m[1maws_route.training_to_bridge_route: Refreshing state... [id=r-rtb-0dd799781a228debf179966490][0m
+[0m[1maws_route.bridge_to_training_route: Refreshing state... [id=r-rtb-0dea2c5550e6ced7e3322942084][0m
+[0m[1maws_vpc_security_group_ingress_rule.allow_bridge_ssh: Refreshing state... [id=sgr-07ee368a9a6d85352][0m
+[0m[1maws_ec2_instance_connect_endpoint.bridge_eice: Refreshing state... [id=eice-0171c30db0457d87c][0m
+[0m[1maws_instance.training_scout: Refreshing state... [id=i-0d3f2e617aff4e51c][0m
+[0m[1maws_iam_role_policy_attachment.ssm_attach: Refreshing state... [id=Imperial-SSM-Role/arn:aws:iam::aws:policy/AmazonSSMManagedInstanceCore][0m
+[0m[1maws_iam_instance_profile.ssm_profile: Refreshing state... [id=Imperial-Instance-Profile][0m
+[0m[1maws_instance.bridge_scout: Refreshing state... [id=i-098627fd43675f1f4][0m
+
+Terraform used the selected providers to generate the following execution
+plan. Resource actions are indicated with the following symbols:
+  [31m-[0m destroy[0m
+
+Terraform will perform the following actions:
+
+[1m  # aws_ec2_instance_connect_endpoint.bridge_eice[0m will be [1m[31mdestroyed[0m
+[0m  [31m-[0m[0m resource "aws_ec2_instance_connect_endpoint" "bridge_eice" {
+      [31m-[0m[0m arn                   = "arn:aws:ec2:ap-south-2:086387342200:instance-connect-endpoint/eice-0171c30db0457d87c" [90m-> null[0m[0m
+      [31m-[0m[0m availability_zone     = "ap-south-2c" [90m-> null[0m[0m
+      [31m-[0m[0m dns_name              = "eice-0171c30db0457d87c.62c0b79f.ec2-instance-connect-endpoint.ap-south-2.amazonaws.com" [90m-> null[0m[0m
+      [31m-[0m[0m id                    = "eice-0171c30db0457d87c" [90m-> null[0m[0m
+      [31m-[0m[0m ip_address_type       = "ipv4" [90m-> null[0m[0m
+      [31m-[0m[0m network_interface_ids = [
+          [31m-[0m[0m "eni-0c4a33ac5eb04573f",
+        ] [90m-> null[0m[0m
+      [31m-[0m[0m owner_id              = "086387342200" [90m-> null[0m[0m
+      [31m-[0m[0m preserve_client_ip    = true [90m-> null[0m[0m
+      [31m-[0m[0m region                = "ap-south-2" [90m-> null[0m[0m
+      [31m-[0m[0m security_group_ids    = [
+          [31m-[0m[0m "sg-00412fdf61a0d557d",
+        ] [90m-> null[0m[0m
+      [31m-[0m[0m subnet_id             = "subnet-06eb283627f8ea8c5" [90m-> null[0m[0m
+      [31m-[0m[0m tags                  = {
+          [31m-[0m[0m "Name" = "Bridge-EICE"
+        } [90m-> null[0m[0m
+      [31m-[0m[0m tags_all              = {
+          [31m-[0m[0m "Name" = "Bridge-EICE"
+        } [90m-> null[0m[0m
+      [31m-[0m[0m vpc_id                = "vpc-038fab8e6b8424086" [90m-> null[0m[0m
+        [90m# (1 unchanged attribute hidden)[0m[0m
+    }
+
+[1m  # aws_iam_instance_profile.ssm_profile[0m will be [1m[31mdestroyed[0m
+[0m  [31m-[0m[0m resource "aws_iam_instance_profile" "ssm_profile" {
+      [31m-[0m[0m arn         = "arn:aws:iam::086387342200:instance-profile/Imperial-Instance-Profile" [90m-> null[0m[0m
+      [31m-[0m[0m create_date = "2026-04-05T12:04:59Z" [90m-> null[0m[0m
+      [31m-[0m[0m id          = "Imperial-Instance-Profile" [90m-> null[0m[0m
+      [31m-[0m[0m name        = "Imperial-Instance-Profile" [90m-> null[0m[0m
+      [31m-[0m[0m path        = "/" [90m-> null[0m[0m
+      [31m-[0m[0m role        = "Imperial-SSM-Role" [90m-> null[0m[0m
+      [31m-[0m[0m tags        = {} [90m-> null[0m[0m
+      [31m-[0m[0m tags_all    = {} [90m-> null[0m[0m
+      [31m-[0m[0m unique_id   = "AIPARIHIWHN4ICZBGKYCP" [90m-> null[0m[0m
+        [90m# (1 unchanged attribute hidden)[0m[0m
+    }
+
+[1m  # aws_iam_role.ssm_role[0m will be [1m[31mdestroyed[0m
+[0m  [31m-[0m[0m resource "aws_iam_role" "ssm_role" {
+      [31m-[0m[0m arn                   = "arn:aws:iam::086387342200:role/Imperial-SSM-Role" [90m-> null[0m[0m
+      [31m-[0m[0m assume_role_policy    = jsonencode(
+            {
+              [31m-[0m[0m Statement = [
+                  [31m-[0m[0m {
+                      [31m-[0m[0m Action    = "sts:AssumeRole"
+                      [31m-[0m[0m Effect    = "Allow"
+                      [31m-[0m[0m Principal = {
+                          [31m-[0m[0m Service = "ec2.amazonaws.com"
+                        }
+                    },
+                ]
+              [31m-[0m[0m Version   = "2012-10-17"
+            }
+        ) [90m-> null[0m[0m
+      [31m-[0m[0m create_date           = "2026-04-05T12:04:58Z" [90m-> null[0m[0m
+      [31m-[0m[0m force_detach_policies = false [90m-> null[0m[0m
+      [31m-[0m[0m id                    = "Imperial-SSM-Role" [90m-> null[0m[0m
+      [31m-[0m[0m managed_policy_arns   = [
+          [31m-[0m[0m "arn:aws:iam::aws:policy/AmazonSSMManagedInstanceCore",
+        ] [90m-> null[0m[0m
+      [31m-[0m[0m max_session_duration  = 3600 [90m-> null[0m[0m
+      [31m-[0m[0m name                  = "Imperial-SSM-Role" [90m-> null[0m[0m
+      [31m-[0m[0m path                  = "/" [90m-> null[0m[0m
+      [31m-[0m[0m tags                  = {} [90m-> null[0m[0m
+      [31m-[0m[0m tags_all              = {} [90m-> null[0m[0m
+      [31m-[0m[0m unique_id             = "AROARIHIWHN4EEBNPAEWL" [90m-> null[0m[0m
+        [90m# (3 unchanged attributes hidden)[0m[0m
+    }
+
+[1m  # aws_iam_role_policy_attachment.ssm_attach[0m will be [1m[31mdestroyed[0m
+[0m  [31m-[0m[0m resource "aws_iam_role_policy_attachment" "ssm_attach" {
+      [31m-[0m[0m id         = "Imperial-SSM-Role/arn:aws:iam::aws:policy/AmazonSSMManagedInstanceCore" [90m-> null[0m[0m
+      [31m-[0m[0m policy_arn = "arn:aws:iam::aws:policy/AmazonSSMManagedInstanceCore" [90m-> null[0m[0m
+      [31m-[0m[0m role       = "Imperial-SSM-Role" [90m-> null[0m[0m
+    }
+
+[1m  # aws_instance.bridge_scout[0m will be [1m[31mdestroyed[0m
+[0m  [31m-[0m[0m resource "aws_instance" "bridge_scout" {
+      [31m-[0m[0m ami                                  = "ami-0411ab208c7da4382" [90m-> null[0m[0m
+      [31m-[0m[0m arn                                  = "arn:aws:ec2:ap-south-2:086387342200:instance/i-098627fd43675f1f4" [90m-> null[0m[0m
+      [31m-[0m[0m associate_public_ip_address          = false [90m-> null[0m[0m
+      [31m-[0m[0m availability_zone                    = "ap-south-2c" [90m-> null[0m[0m
+      [31m-[0m[0m disable_api_stop                     = false [90m-> null[0m[0m
+      [31m-[0m[0m disable_api_termination              = false [90m-> null[0m[0m
+      [31m-[0m[0m ebs_optimized                        = false [90m-> null[0m[0m
+      [31m-[0m[0m force_destroy                        = false [90m-> null[0m[0m
+      [31m-[0m[0m get_password_data                    = false [90m-> null[0m[0m
+      [31m-[0m[0m hibernation                          = false [90m-> null[0m[0m
+      [31m-[0m[0m iam_instance_profile                 = "Imperial-Instance-Profile" [90m-> null[0m[0m
+      [31m-[0m[0m id                                   = "i-098627fd43675f1f4" [90m-> null[0m[0m
+      [31m-[0m[0m instance_initiated_shutdown_behavior = "stop" [90m-> null[0m[0m
+      [31m-[0m[0m instance_state                       = "running" [90m-> null[0m[0m
+      [31m-[0m[0m instance_type                        = "t3.micro" [90m-> null[0m[0m
+      [31m-[0m[0m ipv6_address_count                   = 0 [90m-> null[0m[0m
+      [31m-[0m[0m ipv6_addresses                       = [] [90m-> null[0m[0m
+      [31m-[0m[0m monitoring                           = false [90m-> null[0m[0m
+      [31m-[0m[0m placement_partition_number           = 0 [90m-> null[0m[0m
+      [31m-[0m[0m primary_network_interface_id         = "eni-0b951430fc170ad75" [90m-> null[0m[0m
+      [31m-[0m[0m private_dns                          = "ip-10-0-1-238.ap-south-2.compute.internal" [90m-> null[0m[0m
+      [31m-[0m[0m private_ip                           = "10.0.1.238" [90m-> null[0m[0m
+      [31m-[0m[0m region                               = "ap-south-2" [90m-> null[0m[0m
+      [31m-[0m[0m secondary_private_ips                = [] [90m-> null[0m[0m
+      [31m-[0m[0m security_groups                      = [] [90m-> null[0m[0m
+      [31m-[0m[0m source_dest_check                    = true [90m-> null[0m[0m
+      [31m-[0m[0m subnet_id                            = "subnet-06eb283627f8ea8c5" [90m-> null[0m[0m
+      [31m-[0m[0m tags                                 = {
+          [31m-[0m[0m "Name" = "Bridge-Scout"
+        } [90m-> null[0m[0m
+      [31m-[0m[0m tags_all                             = {
+          [31m-[0m[0m "Name" = "Bridge-Scout"
+        } [90m-> null[0m[0m
+      [31m-[0m[0m tenancy                              = "default" [90m-> null[0m[0m
+      [31m-[0m[0m user_data_replace_on_change          = false [90m-> null[0m[0m
+      [31m-[0m[0m vpc_security_group_ids               = [
+          [31m-[0m[0m "sg-00412fdf61a0d557d",
+        ] [90m-> null[0m[0m
+        [90m# (10 unchanged attributes hidden)[0m[0m
+
+      [31m-[0m[0m capacity_reservation_specification {
+          [31m-[0m[0m capacity_reservation_preference = "open" [90m-> null[0m[0m
+        }
+
+      [31m-[0m[0m cpu_options {
+          [31m-[0m[0m core_count            = 1 [90m-> null[0m[0m
+          [31m-[0m[0m threads_per_core      = 2 [90m-> null[0m[0m
+            [90m# (2 unchanged attributes hidden)[0m[0m
+        }
+
+      [31m-[0m[0m credit_specification {
+          [31m-[0m[0m cpu_credits = "unlimited" [90m-> null[0m[0m
+        }
+
+      [31m-[0m[0m enclave_options {
+          [31m-[0m[0m enabled = false [90m-> null[0m[0m
+        }
+
+      [31m-[0m[0m maintenance_options {
+          [31m-[0m[0m auto_recovery = "default" [90m-> null[0m[0m
+        }
+
+      [31m-[0m[0m metadata_options {
+          [31m-[0m[0m http_endpoint               = "enabled" [90m-> null[0m[0m
+          [31m-[0m[0m http_protocol_ipv6          = "disabled" [90m-> null[0m[0m
+          [31m-[0m[0m http_put_response_hop_limit = 2 [90m-> null[0m[0m
+          [31m-[0m[0m http_tokens                 = "required" [90m-> null[0m[0m
+          [31m-[0m[0m instance_metadata_tags      = "disabled" [90m-> null[0m[0m
+        }
+
+      [31m-[0m[0m primary_network_interface {
+          [31m-[0m[0m delete_on_termination = true [90m-> null[0m[0m
+          [31m-[0m[0m network_interface_id  = "eni-0b951430fc170ad75" [90m-> null[0m[0m
+        }
+
+      [31m-[0m[0m private_dns_name_options {
+          [31m-[0m[0m enable_resource_name_dns_a_record    = false [90m-> null[0m[0m
+          [31m-[0m[0m enable_resource_name_dns_aaaa_record = false [90m-> null[0m[0m
+          [31m-[0m[0m hostname_type                        = "ip-name" [90m-> null[0m[0m
+        }
+
+      [31m-[0m[0m root_block_device {
+          [31m-[0m[0m delete_on_termination = true [90m-> null[0m[0m
+          [31m-[0m[0m device_name           = "/dev/xvda" [90m-> null[0m[0m
+          [31m-[0m[0m encrypted             = false [90m-> null[0m[0m
+          [31m-[0m[0m iops                  = 3000 [90m-> null[0m[0m
+          [31m-[0m[0m tags                  = {} [90m-> null[0m[0m
+          [31m-[0m[0m tags_all              = {} [90m-> null[0m[0m
+          [31m-[0m[0m throughput            = 125 [90m-> null[0m[0m
+          [31m-[0m[0m volume_id             = "vol-00cb413a8e0b5ef3f" [90m-> null[0m[0m
+          [31m-[0m[0m volume_size           = 8 [90m-> null[0m[0m
+          [31m-[0m[0m volume_type           = "gp3" [90m-> null[0m[0m
+            [90m# (1 unchanged attribute hidden)[0m[0m
+        }
+    }
+
+[1m  # aws_instance.training_scout[0m will be [1m[31mdestroyed[0m
+[0m  [31m-[0m[0m resource "aws_instance" "training_scout" {
+      [31m-[0m[0m ami                                  = "ami-0411ab208c7da4382" [90m-> null[0m[0m
+      [31m-[0m[0m arn                                  = "arn:aws:ec2:ap-south-2:086387342200:instance/i-0d3f2e617aff4e51c" [90m-> null[0m[0m
+      [31m-[0m[0m associate_public_ip_address          = false [90m-> null[0m[0m
+      [31m-[0m[0m availability_zone                    = "ap-south-2b" [90m-> null[0m[0m
+      [31m-[0m[0m disable_api_stop                     = false [90m-> null[0m[0m
+      [31m-[0m[0m disable_api_termination              = false [90m-> null[0m[0m
+      [31m-[0m[0m ebs_optimized                        = false [90m-> null[0m[0m
+      [31m-[0m[0m force_destroy                        = false [90m-> null[0m[0m
+      [31m-[0m[0m get_password_data                    = false [90m-> null[0m[0m
+      [31m-[0m[0m hibernation                          = false [90m-> null[0m[0m
+      [31m-[0m[0m id                                   = "i-0d3f2e617aff4e51c" [90m-> null[0m[0m
+      [31m-[0m[0m instance_initiated_shutdown_behavior = "stop" [90m-> null[0m[0m
+      [31m-[0m[0m instance_state                       = "running" [90m-> null[0m[0m
+      [31m-[0m[0m instance_type                        = "t3.micro" [90m-> null[0m[0m
+      [31m-[0m[0m ipv6_address_count                   = 0 [90m-> null[0m[0m
+      [31m-[0m[0m ipv6_addresses                       = [] [90m-> null[0m[0m
+      [31m-[0m[0m monitoring                           = false [90m-> null[0m[0m
+      [31m-[0m[0m placement_partition_number           = 0 [90m-> null[0m[0m
+      [31m-[0m[0m primary_network_interface_id         = "eni-03bd7db233df6eb42" [90m-> null[0m[0m
+      [31m-[0m[0m private_dns                          = "ip-10-1-1-143.ap-south-2.compute.internal" [90m-> null[0m[0m
+      [31m-[0m[0m private_ip                           = "10.1.1.143" [90m-> null[0m[0m
+      [31m-[0m[0m region                               = "ap-south-2" [90m-> null[0m[0m
+      [31m-[0m[0m secondary_private_ips                = [] [90m-> null[0m[0m
+      [31m-[0m[0m security_groups                      = [] [90m-> null[0m[0m
+      [31m-[0m[0m source_dest_check                    = true [90m-> null[0m[0m
+      [31m-[0m[0m subnet_id                            = "subnet-04460a5f2dafef4fb" [90m-> null[0m[0m
+      [31m-[0m[0m tags                                 = {
+          [31m-[0m[0m "Name" = "Training-Scout"
+        } [90m-> null[0m[0m
+      [31m-[0m[0m tags_all                             = {
+          [31m-[0m[0m "Name" = "Training-Scout"
+        } [90m-> null[0m[0m
+      [31m-[0m[0m tenancy                              = "default" [90m-> null[0m[0m
+      [31m-[0m[0m user_data_replace_on_change          = false [90m-> null[0m[0m
+      [31m-[0m[0m vpc_security_group_ids               = [
+          [31m-[0m[0m "sg-0f53913aa42ce9d83",
+        ] [90m-> null[0m[0m
+        [90m# (11 unchanged attributes hidden)[0m[0m
+
+      [31m-[0m[0m capacity_reservation_specification {
+          [31m-[0m[0m capacity_reservation_preference = "open" [90m-> null[0m[0m
+        }
+
+      [31m-[0m[0m cpu_options {
+          [31m-[0m[0m core_count            = 1 [90m-> null[0m[0m
+          [31m-[0m[0m threads_per_core      = 2 [90m-> null[0m[0m
+            [90m# (2 unchanged attributes hidden)[0m[0m
+        }
+
+      [31m-[0m[0m credit_specification {
+          [31m-[0m[0m cpu_credits = "unlimited" [90m-> null[0m[0m
+        }
+
+      [31m-[0m[0m enclave_options {
+          [31m-[0m[0m enabled = false [90m-> null[0m[0m
+        }
+
+      [31m-[0m[0m maintenance_options {
+          [31m-[0m[0m auto_recovery = "default" [90m-> null[0m[0m
+        }
+
+      [31m-[0m[0m metadata_options {
+          [31m-[0m[0m http_endpoint               = "enabled" [90m-> null[0m[0m
+          [31m-[0m[0m http_protocol_ipv6          = "disabled" [90m-> null[0m[0m
+          [31m-[0m[0m http_put_response_hop_limit = 2 [90m-> null[0m[0m
+          [31m-[0m[0m http_tokens                 = "required" [90m-> null[0m[0m
+          [31m-[0m[0m instance_metadata_tags      = "disabled" [90m-> null[0m[0m
+        }
+
+      [31m-[0m[0m primary_network_interface {
+          [31m-[0m[0m delete_on_termination = true [90m-> null[0m[0m
+          [31m-[0m[0m network_interface_id  = "eni-03bd7db233df6eb42" [90m-> null[0m[0m
+        }
+
+      [31m-[0m[0m private_dns_name_options {
+          [31m-[0m[0m enable_resource_name_dns_a_record    = false [90m-> null[0m[0m
+          [31m-[0m[0m enable_resource_name_dns_aaaa_record = false [90m-> null[0m[0m
+          [31m-[0m[0m hostname_type                        = "ip-name" [90m-> null[0m[0m
+        }
+
+      [31m-[0m[0m root_block_device {
+          [31m-[0m[0m delete_on_termination = true [90m-> null[0m[0m
+          [31m-[0m[0m device_name           = "/dev/xvda" [90m-> null[0m[0m
+          [31m-[0m[0m encrypted             = false [90m-> null[0m[0m
+          [31m-[0m[0m iops                  = 3000 [90m-> null[0m[0m
+          [31m-[0m[0m tags                  = {} [90m-> null[0m[0m
+          [31m-[0m[0m tags_all              = {} [90m-> null[0m[0m
+          [31m-[0m[0m throughput            = 125 [90m-> null[0m[0m
+          [31m-[0m[0m volume_id             = "vol-03b8f613fb94d2acc" [90m-> null[0m[0m
+          [31m-[0m[0m volume_size           = 8 [90m-> null[0m[0m
+          [31m-[0m[0m volume_type           = "gp3" [90m-> null[0m[0m
+            [90m# (1 unchanged attribute hidden)[0m[0m
+        }
+    }
+
+[1m  # aws_route.bridge_to_training_route[0m will be [1m[31mdestroyed[0m
+[0m  [31m-[0m[0m resource "aws_route" "bridge_to_training_route" {
+      [31m-[0m[0m destination_cidr_block      = "10.1.0.0/16" [90m-> null[0m[0m
+      [31m-[0m[0m id                          = "r-rtb-0dea2c5550e6ced7e3322942084" [90m-> null[0m[0m
+      [31m-[0m[0m origin                      = "CreateRoute" [90m-> null[0m[0m
+      [31m-[0m[0m region                      = "ap-south-2" [90m-> null[0m[0m
+      [31m-[0m[0m route_table_id              = "rtb-0dea2c5550e6ced7e" [90m-> null[0m[0m
+      [31m-[0m[0m state                       = "active" [90m-> null[0m[0m
+      [31m-[0m[0m vpc_peering_connection_id   = "pcx-008d33efa0ecfd732" [90m-> null[0m[0m
+        [90m# (13 unchanged attributes hidden)[0m[0m
+    }
+
+[1m  # aws_route.training_to_bridge_route[0m will be [1m[31mdestroyed[0m
+[0m  [31m-[0m[0m resource "aws_route" "training_to_bridge_route" {
+      [31m-[0m[0m destination_cidr_block      = "10.0.0.0/16" [90m-> null[0m[0m
+      [31m-[0m[0m id                          = "r-rtb-0dd799781a228debf179966490" [90m-> null[0m[0m
+      [31m-[0m[0m origin                      = "CreateRoute" [90m-> null[0m[0m
+      [31m-[0m[0m region                      = "ap-south-2" [90m-> null[0m[0m
+      [31m-[0m[0m route_table_id              = "rtb-0dd799781a228debf" [90m-> null[0m[0m
+      [31m-[0m[0m state                       = "active" [90m-> null[0m[0m
+      [31m-[0m[0m vpc_peering_connection_id   = "pcx-008d33efa0ecfd732" [90m-> null[0m[0m
+        [90m# (13 unchanged attributes hidden)[0m[0m
+    }
+
+[1m  # aws_security_group.imperial_sg["The-Arsenal"][0m will be [1m[31mdestroyed[0m
+[0m  [31m-[0m[0m resource "aws_security_group" "imperial_sg" {
+      [31m-[0m[0m arn                    = "arn:aws:ec2:ap-south-2:086387342200:security-group/sg-07db8f409883a3bf9" [90m-> null[0m[0m
+      [31m-[0m[0m description            = "Managed by Terraform" [90m-> null[0m[0m
+      [31m-[0m[0m egress                 = [
+          [31m-[0m[0m {
+              [31m-[0m[0m cidr_blocks      = [
+                  [31m-[0m[0m "0.0.0.0/0",
+                ]
+              [31m-[0m[0m from_port        = 0
+              [31m-[0m[0m ipv6_cidr_blocks = []
+              [31m-[0m[0m prefix_list_ids  = []
+              [31m-[0m[0m protocol         = "-1"
+              [31m-[0m[0m security_groups  = []
+              [31m-[0m[0m self             = false
+              [31m-[0m[0m to_port          = 0
+                [90m# (1 unchanged attribute hidden)[0m[0m
+            },
+        ] [90m-> null[0m[0m
+      [31m-[0m[0m id                     = "sg-07db8f409883a3bf9" [90m-> null[0m[0m
+      [31m-[0m[0m ingress                = [
+          [31m-[0m[0m {
+              [31m-[0m[0m cidr_blocks      = [
+                  [31m-[0m[0m "10.0.0.0/8",
+                ]
+              [31m-[0m[0m from_port        = -1
+              [31m-[0m[0m ipv6_cidr_blocks = []
+              [31m-[0m[0m prefix_list_ids  = []
+              [31m-[0m[0m protocol         = "icmp"
+              [31m-[0m[0m security_groups  = []
+              [31m-[0m[0m self             = false
+              [31m-[0m[0m to_port          = -1
+                [90m# (1 unchanged attribute hidden)[0m[0m
+            },
+        ] [90m-> null[0m[0m
+      [31m-[0m[0m name                   = "The-Arsenal-sg" [90m-> null[0m[0m
+      [31m-[0m[0m owner_id               = "086387342200" [90m-> null[0m[0m
+      [31m-[0m[0m region                 = "ap-south-2" [90m-> null[0m[0m
+      [31m-[0m[0m revoke_rules_on_delete = false [90m-> null[0m[0m
+      [31m-[0m[0m tags                   = {
+          [31m-[0m[0m "Name" = "The-Arsenal-sg"
+        } [90m-> null[0m[0m
+      [31m-[0m[0m tags_all               = {
+          [31m-[0m[0m "Name" = "The-Arsenal-sg"
+        } [90m-> null[0m[0m
+      [31m-[0m[0m vpc_id                 = "vpc-0ce91e97516300fa7" [90m-> null[0m[0m
+        [90m# (1 unchanged attribute hidden)[0m[0m
+    }
+
+[1m  # aws_security_group.imperial_sg["The-Bridge"][0m will be [1m[31mdestroyed[0m
+[0m  [31m-[0m[0m resource "aws_security_group" "imperial_sg" {
+      [31m-[0m[0m arn                    = "arn:aws:ec2:ap-south-2:086387342200:security-group/sg-00412fdf61a0d557d" [90m-> null[0m[0m
+      [31m-[0m[0m description            = "Managed by Terraform" [90m-> null[0m[0m
+      [31m-[0m[0m egress                 = [
+          [31m-[0m[0m {
+              [31m-[0m[0m cidr_blocks      = [
+                  [31m-[0m[0m "0.0.0.0/0",
+                ]
+              [31m-[0m[0m from_port        = 0
+              [31m-[0m[0m ipv6_cidr_blocks = []
+              [31m-[0m[0m prefix_list_ids  = []
+              [31m-[0m[0m protocol         = "-1"
+              [31m-[0m[0m security_groups  = []
+              [31m-[0m[0m self             = false
+              [31m-[0m[0m to_port          = 0
+                [90m# (1 unchanged attribute hidden)[0m[0m
+            },
+        ] [90m-> null[0m[0m
+      [31m-[0m[0m id                     = "sg-00412fdf61a0d557d" [90m-> null[0m[0m
+      [31m-[0m[0m ingress                = [
+          [31m-[0m[0m {
+              [31m-[0m[0m cidr_blocks      = [
+                  [31m-[0m[0m "0.0.0.0/0",
+                ]
+              [31m-[0m[0m from_port        = 22
+              [31m-[0m[0m ipv6_cidr_blocks = []
+              [31m-[0m[0m prefix_list_ids  = []
+              [31m-[0m[0m protocol         = "tcp"
+              [31m-[0m[0m security_groups  = []
+              [31m-[0m[0m self             = false
+              [31m-[0m[0m to_port          = 22
+                [90m# (1 unchanged attribute hidden)[0m[0m
+            },
+          [31m-[0m[0m {
+              [31m-[0m[0m cidr_blocks      = [
+                  [31m-[0m[0m "10.0.0.0/8",
+                ]
+              [31m-[0m[0m from_port        = -1
+              [31m-[0m[0m ipv6_cidr_blocks = []
+              [31m-[0m[0m prefix_list_ids  = []
+              [31m-[0m[0m protocol         = "icmp"
+              [31m-[0m[0m security_groups  = []
+              [31m-[0m[0m self             = false
+              [31m-[0m[0m to_port          = -1
+                [90m# (1 unchanged attribute hidden)[0m[0m
+            },
+        ] [90m-> null[0m[0m
+      [31m-[0m[0m name                   = "The-Bridge-sg" [90m-> null[0m[0m
+      [31m-[0m[0m owner_id               = "086387342200" [90m-> null[0m[0m
+      [31m-[0m[0m region                 = "ap-south-2" [90m-> null[0m[0m
+      [31m-[0m[0m revoke_rules_on_delete = false [90m-> null[0m[0m
+      [31m-[0m[0m tags                   = {
+          [31m-[0m[0m "Name" = "The-Bridge-sg"
+        } [90m-> null[0m[0m
+      [31m-[0m[0m tags_all               = {
+          [31m-[0m[0m "Name" = "The-Bridge-sg"
+        } [90m-> null[0m[0m
+      [31m-[0m[0m vpc_id                 = "vpc-038fab8e6b8424086" [90m-> null[0m[0m
+        [90m# (1 unchanged attribute hidden)[0m[0m
+    }
+
+[1m  # aws_security_group.imperial_sg["The-Outer-Rim"][0m will be [1m[31mdestroyed[0m
+[0m  [31m-[0m[0m resource "aws_security_group" "imperial_sg" {
+      [31m-[0m[0m arn                    = "arn:aws:ec2:ap-south-2:086387342200:security-group/sg-0ae1fbac5694c4210" [90m-> null[0m[0m
+      [31m-[0m[0m description            = "Managed by Terraform" [90m-> null[0m[0m
+      [31m-[0m[0m egress                 = [
+          [31m-[0m[0m {
+              [31m-[0m[0m cidr_blocks      = [
+                  [31m-[0m[0m "0.0.0.0/0",
+                ]
+              [31m-[0m[0m from_port        = 0
+              [31m-[0m[0m ipv6_cidr_blocks = []
+              [31m-[0m[0m prefix_list_ids  = []
+              [31m-[0m[0m protocol         = "-1"
+              [31m-[0m[0m security_groups  = []
+              [31m-[0m[0m self             = false
+              [31m-[0m[0m to_port          = 0
+                [90m# (1 unchanged attribute hidden)[0m[0m
+            },
+        ] [90m-> null[0m[0m
+      [31m-[0m[0m id                     = "sg-0ae1fbac5694c4210" [90m-> null[0m[0m
+      [31m-[0m[0m ingress                = [
+          [31m-[0m[0m {
+              [31m-[0m[0m cidr_blocks      = [
+                  [31m-[0m[0m "10.0.0.0/8",
+                ]
+              [31m-[0m[0m from_port        = -1
+              [31m-[0m[0m ipv6_cidr_blocks = []
+              [31m-[0m[0m prefix_list_ids  = []
+              [31m-[0m[0m protocol         = "icmp"
+              [31m-[0m[0m security_groups  = []
+              [31m-[0m[0m self             = false
+              [31m-[0m[0m to_port          = -1
+                [90m# (1 unchanged attribute hidden)[0m[0m
+            },
+        ] [90m-> null[0m[0m
+      [31m-[0m[0m name                   = "The-Outer-Rim-sg" [90m-> null[0m[0m
+      [31m-[0m[0m owner_id               = "086387342200" [90m-> null[0m[0m
+      [31m-[0m[0m region                 = "ap-south-2" [90m-> null[0m[0m
+      [31m-[0m[0m revoke_rules_on_delete = false [90m-> null[0m[0m
+      [31m-[0m[0m tags                   = {
+          [31m-[0m[0m "Name" = "The-Outer-Rim-sg"
+        } [90m-> null[0m[0m
+      [31m-[0m[0m tags_all               = {
+          [31m-[0m[0m "Name" = "The-Outer-Rim-sg"
+        } [90m-> null[0m[0m
+      [31m-[0m[0m vpc_id                 = "vpc-03a0e214aed5c399b" [90m-> null[0m[0m
+        [90m# (1 unchanged attribute hidden)[0m[0m
+    }
+
+[1m  # aws_security_group.imperial_sg["The-Sanitizer"][0m will be [1m[31mdestroyed[0m
+[0m  [31m-[0m[0m resource "aws_security_group" "imperial_sg" {
+      [31m-[0m[0m arn                    = "arn:aws:ec2:ap-south-2:086387342200:security-group/sg-00142b8dfaf2b1e1a" [90m-> null[0m[0m
+      [31m-[0m[0m description            = "Managed by Terraform" [90m-> null[0m[0m
+      [31m-[0m[0m egress                 = [
+          [31m-[0m[0m {
+              [31m-[0m[0m cidr_blocks      = [
+                  [31m-[0m[0m "0.0.0.0/0",
+                ]
+              [31m-[0m[0m from_port        = 0
+              [31m-[0m[0m ipv6_cidr_blocks = []
+              [31m-[0m[0m prefix_list_ids  = []
+              [31m-[0m[0m protocol         = "-1"
+              [31m-[0m[0m security_groups  = []
+              [31m-[0m[0m self             = false
+              [31m-[0m[0m to_port          = 0
+                [90m# (1 unchanged attribute hidden)[0m[0m
+            },
+        ] [90m-> null[0m[0m
+      [31m-[0m[0m id                     = "sg-00142b8dfaf2b1e1a" [90m-> null[0m[0m
+      [31m-[0m[0m ingress                = [
+          [31m-[0m[0m {
+              [31m-[0m[0m cidr_blocks      = [
+                  [31m-[0m[0m "10.0.0.0/8",
+                ]
+              [31m-[0m[0m from_port        = -1
+              [31m-[0m[0m ipv6_cidr_blocks = []
+              [31m-[0m[0m prefix_list_ids  = []
+              [31m-[0m[0m protocol         = "icmp"
+              [31m-[0m[0m security_groups  = []
+              [31m-[0m[0m self             = false
+              [31m-[0m[0m to_port          = -1
+                [90m# (1 unchanged attribute hidden)[0m[0m
+            },
+        ] [90m-> null[0m[0m
+      [31m-[0m[0m name                   = "The-Sanitizer-sg" [90m-> null[0m[0m
+      [31m-[0m[0m owner_id               = "086387342200" [90m-> null[0m[0m
+      [31m-[0m[0m region                 = "ap-south-2" [90m-> null[0m[0m
+      [31m-[0m[0m revoke_rules_on_delete = false [90m-> null[0m[0m
+      [31m-[0m[0m tags                   = {
+          [31m-[0m[0m "Name" = "The-Sanitizer-sg"
+        } [90m-> null[0m[0m
+      [31m-[0m[0m tags_all               = {
+          [31m-[0m[0m "Name" = "The-Sanitizer-sg"
+        } [90m-> null[0m[0m
+      [31m-[0m[0m vpc_id                 = "vpc-058b76a3bef02699f" [90m-> null[0m[0m
+        [90m# (1 unchanged attribute hidden)[0m[0m
+    }
+
+[1m  # aws_security_group.imperial_sg["The-Training-Grounds"][0m will be [1m[31mdestroyed[0m
+[0m  [31m-[0m[0m resource "aws_security_group" "imperial_sg" {
+      [31m-[0m[0m arn                    = "arn:aws:ec2:ap-south-2:086387342200:security-group/sg-0f53913aa42ce9d83" [90m-> null[0m[0m
+      [31m-[0m[0m description            = "Managed by Terraform" [90m-> null[0m[0m
+      [31m-[0m[0m egress                 = [
+          [31m-[0m[0m {
+              [31m-[0m[0m cidr_blocks      = [
+                  [31m-[0m[0m "0.0.0.0/0",
+                ]
+              [31m-[0m[0m from_port        = 0
+              [31m-[0m[0m ipv6_cidr_blocks = []
+              [31m-[0m[0m prefix_list_ids  = []
+              [31m-[0m[0m protocol         = "-1"
+              [31m-[0m[0m security_groups  = []
+              [31m-[0m[0m self             = false
+              [31m-[0m[0m to_port          = 0
+                [90m# (1 unchanged attribute hidden)[0m[0m
+            },
+        ] [90m-> null[0m[0m
+      [31m-[0m[0m id                     = "sg-0f53913aa42ce9d83" [90m-> null[0m[0m
+      [31m-[0m[0m ingress                = [
+          [31m-[0m[0m {
+              [31m-[0m[0m cidr_blocks      = [
+                  [31m-[0m[0m "10.0.0.0/8",
+                ]
+              [31m-[0m[0m from_port        = -1
+              [31m-[0m[0m ipv6_cidr_blocks = []
+              [31m-[0m[0m prefix_list_ids  = []
+              [31m-[0m[0m protocol         = "icmp"
+              [31m-[0m[0m security_groups  = []
+              [31m-[0m[0m self             = false
+              [31m-[0m[0m to_port          = -1
+                [90m# (1 unchanged attribute hidden)[0m[0m
+            },
+        ] [90m-> null[0m[0m
+      [31m-[0m[0m name                   = "The-Training-Grounds-sg" [90m-> null[0m[0m
+      [31m-[0m[0m owner_id               = "086387342200" [90m-> null[0m[0m
+      [31m-[0m[0m region                 = "ap-south-2" [90m-> null[0m[0m
+      [31m-[0m[0m revoke_rules_on_delete = false [90m-> null[0m[0m
+      [31m-[0m[0m tags                   = {
+          [31m-[0m[0m "Name" = "The-Training-Grounds-sg"
+        } [90m-> null[0m[0m
+      [31m-[0m[0m tags_all               = {
+          [31m-[0m[0m "Name" = "The-Training-Grounds-sg"
+        } [90m-> null[0m[0m
+      [31m-[0m[0m vpc_id                 = "vpc-05e6177eed9a8eec4" [90m-> null[0m[0m
+        [90m# (1 unchanged attribute hidden)[0m[0m
+    }
+
+[1m  # aws_security_group.imperial_sg["The-Vault"][0m will be [1m[31mdestroyed[0m
+[0m  [31m-[0m[0m resource "aws_security_group" "imperial_sg" {
+      [31m-[0m[0m arn                    = "arn:aws:ec2:ap-south-2:086387342200:security-group/sg-0bf1261d0c06870f6" [90m-> null[0m[0m
+      [31m-[0m[0m description            = "Managed by Terraform" [90m-> null[0m[0m
+      [31m-[0m[0m egress                 = [
+          [31m-[0m[0m {
+              [31m-[0m[0m cidr_blocks      = [
+                  [31m-[0m[0m "0.0.0.0/0",
+                ]
+              [31m-[0m[0m from_port        = 0
+              [31m-[0m[0m ipv6_cidr_blocks = []
+              [31m-[0m[0m prefix_list_ids  = []
+              [31m-[0m[0m protocol         = "-1"
+              [31m-[0m[0m security_groups  = []
+              [31m-[0m[0m self             = false
+              [31m-[0m[0m to_port          = 0
+                [90m# (1 unchanged attribute hidden)[0m[0m
+            },
+        ] [90m-> null[0m[0m
+      [31m-[0m[0m id                     = "sg-0bf1261d0c06870f6" [90m-> null[0m[0m
+      [31m-[0m[0m ingress                = [
+          [31m-[0m[0m {
+              [31m-[0m[0m cidr_blocks      = [
+                  [31m-[0m[0m "10.0.0.0/8",
+                ]
+              [31m-[0m[0m from_port        = -1
+              [31m-[0m[0m ipv6_cidr_blocks = []
+              [31m-[0m[0m prefix_list_ids  = []
+              [31m-[0m[0m protocol         = "icmp"
+              [31m-[0m[0m security_groups  = []
+              [31m-[0m[0m self             = false
+              [31m-[0m[0m to_port          = -1
+                [90m# (1 unchanged attribute hidden)[0m[0m
+            },
+        ] [90m-> null[0m[0m
+      [31m-[0m[0m name                   = "The-Vault-sg" [90m-> null[0m[0m
+      [31m-[0m[0m owner_id               = "086387342200" [90m-> null[0m[0m
+      [31m-[0m[0m region                 = "ap-south-2" [90m-> null[0m[0m
+      [31m-[0m[0m revoke_rules_on_delete = false [90m-> null[0m[0m
+      [31m-[0m[0m tags                   = {
+          [31m-[0m[0m "Name" = "The-Vault-sg"
+        } [90m-> null[0m[0m
+      [31m-[0m[0m tags_all               = {
+          [31m-[0m[0m "Name" = "The-Vault-sg"
+        } [90m-> null[0m[0m
+      [31m-[0m[0m vpc_id                 = "vpc-06d19b7c4d0b1d901" [90m-> null[0m[0m
+        [90m# (1 unchanged attribute hidden)[0m[0m
+    }
+
+[1m  # aws_subnet.imperial_subnets["The-Arsenal"][0m will be [1m[31mdestroyed[0m
+[0m  [31m-[0m[0m resource "aws_subnet" "imperial_subnets" {
+      [31m-[0m[0m arn                                            = "arn:aws:ec2:ap-south-2:086387342200:subnet/subnet-026252e4ca4b7bf4c" [90m-> null[0m[0m
+      [31m-[0m[0m assign_ipv6_address_on_creation                = false [90m-> null[0m[0m
+      [31m-[0m[0m availability_zone                              = "ap-south-2a" [90m-> null[0m[0m
+      [31m-[0m[0m availability_zone_id                           = "aps2-az1" [90m-> null[0m[0m
+      [31m-[0m[0m cidr_block                                     = "10.3.1.0/24" [90m-> null[0m[0m
+      [31m-[0m[0m enable_dns64                                   = false [90m-> null[0m[0m
+      [31m-[0m[0m enable_lni_at_device_index                     = 0 [90m-> null[0m[0m
+      [31m-[0m[0m enable_resource_name_dns_a_record_on_launch    = false [90m-> null[0m[0m
+      [31m-[0m[0m enable_resource_name_dns_aaaa_record_on_launch = false [90m-> null[0m[0m
+      [31m-[0m[0m id                                             = "subnet-026252e4ca4b7bf4c" [90m-> null[0m[0m
+      [31m-[0m[0m ipv6_native                                    = false [90m-> null[0m[0m
+      [31m-[0m[0m map_customer_owned_ip_on_launch                = false [90m-> null[0m[0m
+      [31m-[0m[0m map_public_ip_on_launch                        = false [90m-> null[0m[0m
+      [31m-[0m[0m owner_id                                       = "086387342200" [90m-> null[0m[0m
+      [31m-[0m[0m private_dns_hostname_type_on_launch            = "ip-name" [90m-> null[0m[0m
+      [31m-[0m[0m region                                         = "ap-south-2" [90m-> null[0m[0m
+      [31m-[0m[0m tags                                           = {
+          [31m-[0m[0m "Name" = "The-Arsenal-Private"
+        } [90m-> null[0m[0m
+      [31m-[0m[0m tags_all                                       = {
+          [31m-[0m[0m "Name" = "The-Arsenal-Private"
+        } [90m-> null[0m[0m
+      [31m-[0m[0m vpc_id                                         = "vpc-0ce91e97516300fa7" [90m-> null[0m[0m
+        [90m# (4 unchanged attributes hidden)[0m[0m
+    }
+
+[1m  # aws_subnet.imperial_subnets["The-Bridge"][0m will be [1m[31mdestroyed[0m
+[0m  [31m-[0m[0m resource "aws_subnet" "imperial_subnets" {
+      [31m-[0m[0m arn                                            = "arn:aws:ec2:ap-south-2:086387342200:subnet/subnet-06eb283627f8ea8c5" [90m-> null[0m[0m
+      [31m-[0m[0m assign_ipv6_address_on_creation                = false [90m-> null[0m[0m
+      [31m-[0m[0m availability_zone                              = "ap-south-2c" [90m-> null[0m[0m
+      [31m-[0m[0m availability_zone_id                           = "aps2-az3" [90m-> null[0m[0m
+      [31m-[0m[0m cidr_block                                     = "10.0.1.0/24" [90m-> null[0m[0m
+      [31m-[0m[0m enable_dns64                                   = false [90m-> null[0m[0m
+      [31m-[0m[0m enable_lni_at_device_index                     = 0 [90m-> null[0m[0m
+      [31m-[0m[0m enable_resource_name_dns_a_record_on_launch    = false [90m-> null[0m[0m
+      [31m-[0m[0m enable_resource_name_dns_aaaa_record_on_launch = false [90m-> null[0m[0m
+      [31m-[0m[0m id                                             = "subnet-06eb283627f8ea8c5" [90m-> null[0m[0m
+      [31m-[0m[0m ipv6_native                                    = false [90m-> null[0m[0m
+      [31m-[0m[0m map_customer_owned_ip_on_launch                = false [90m-> null[0m[0m
+      [31m-[0m[0m map_public_ip_on_launch                        = false [90m-> null[0m[0m
+      [31m-[0m[0m owner_id                                       = "086387342200" [90m-> null[0m[0m
+      [31m-[0m[0m private_dns_hostname_type_on_launch            = "ip-name" [90m-> null[0m[0m
+      [31m-[0m[0m region                                         = "ap-south-2" [90m-> null[0m[0m
+      [31m-[0m[0m tags                                           = {
+          [31m-[0m[0m "Name" = "The-Bridge-Private"
+        } [90m-> null[0m[0m
+      [31m-[0m[0m tags_all                                       = {
+          [31m-[0m[0m "Name" = "The-Bridge-Private"
+        } [90m-> null[0m[0m
+      [31m-[0m[0m vpc_id                                         = "vpc-038fab8e6b8424086" [90m-> null[0m[0m
+        [90m# (4 unchanged attributes hidden)[0m[0m
+    }
+
+[1m  # aws_subnet.imperial_subnets["The-Outer-Rim"][0m will be [1m[31mdestroyed[0m
+[0m  [31m-[0m[0m resource "aws_subnet" "imperial_subnets" {
+      [31m-[0m[0m arn                                            = "arn:aws:ec2:ap-south-2:086387342200:subnet/subnet-057fdac07ad6d6f76" [90m-> null[0m[0m
+      [31m-[0m[0m assign_ipv6_address_on_creation                = false [90m-> null[0m[0m
+      [31m-[0m[0m availability_zone                              = "ap-south-2c" [90m-> null[0m[0m
+      [31m-[0m[0m availability_zone_id                           = "aps2-az3" [90m-> null[0m[0m
+      [31m-[0m[0m cidr_block                                     = "10.2.1.0/24" [90m-> null[0m[0m
+      [31m-[0m[0m enable_dns64                                   = false [90m-> null[0m[0m
+      [31m-[0m[0m enable_lni_at_device_index                     = 0 [90m-> null[0m[0m
+      [31m-[0m[0m enable_resource_name_dns_a_record_on_launch    = false [90m-> null[0m[0m
+      [31m-[0m[0m enable_resource_name_dns_aaaa_record_on_launch = false [90m-> null[0m[0m
+      [31m-[0m[0m id                                             = "subnet-057fdac07ad6d6f76" [90m-> null[0m[0m
+      [31m-[0m[0m ipv6_native                                    = false [90m-> null[0m[0m
+      [31m-[0m[0m map_customer_owned_ip_on_launch                = false [90m-> null[0m[0m
+      [31m-[0m[0m map_public_ip_on_launch                        = false [90m-> null[0m[0m
+      [31m-[0m[0m owner_id                                       = "086387342200" [90m-> null[0m[0m
+      [31m-[0m[0m private_dns_hostname_type_on_launch            = "ip-name" [90m-> null[0m[0m
+      [31m-[0m[0m region                                         = "ap-south-2" [90m-> null[0m[0m
+      [31m-[0m[0m tags                                           = {
+          [31m-[0m[0m "Name" = "The-Outer-Rim-Private"
+        } [90m-> null[0m[0m
+      [31m-[0m[0m tags_all                                       = {
+          [31m-[0m[0m "Name" = "The-Outer-Rim-Private"
+        } [90m-> null[0m[0m
+      [31m-[0m[0m vpc_id                                         = "vpc-03a0e214aed5c399b" [90m-> null[0m[0m
+        [90m# (4 unchanged attributes hidden)[0m[0m
+    }
+
+[1m  # aws_subnet.imperial_subnets["The-Sanitizer"][0m will be [1m[31mdestroyed[0m
+[0m  [31m-[0m[0m resource "aws_subnet" "imperial_subnets" {
+      [31m-[0m[0m arn                                            = "arn:aws:ec2:ap-south-2:086387342200:subnet/subnet-0fccddc6a2b8a22f0" [90m-> null[0m[0m
+      [31m-[0m[0m assign_ipv6_address_on_creation                = false [90m-> null[0m[0m
+      [31m-[0m[0m availability_zone                              = "ap-south-2c" [90m-> null[0m[0m
+      [31m-[0m[0m availability_zone_id                           = "aps2-az3" [90m-> null[0m[0m
+      [31m-[0m[0m cidr_block                                     = "10.255.1.0/24" [90m-> null[0m[0m
+      [31m-[0m[0m enable_dns64                                   = false [90m-> null[0m[0m
+      [31m-[0m[0m enable_lni_at_device_index                     = 0 [90m-> null[0m[0m
+      [31m-[0m[0m enable_resource_name_dns_a_record_on_launch    = false [90m-> null[0m[0m
+      [31m-[0m[0m enable_resource_name_dns_aaaa_record_on_launch = false [90m-> null[0m[0m
+      [31m-[0m[0m id                                             = "subnet-0fccddc6a2b8a22f0" [90m-> null[0m[0m
+      [31m-[0m[0m ipv6_native                                    = false [90m-> null[0m[0m
+      [31m-[0m[0m map_customer_owned_ip_on_launch                = false [90m-> null[0m[0m
+      [31m-[0m[0m map_public_ip_on_launch                        = false [90m-> null[0m[0m
+      [31m-[0m[0m owner_id                                       = "086387342200" [90m-> null[0m[0m
+      [31m-[0m[0m private_dns_hostname_type_on_launch            = "ip-name" [90m-> null[0m[0m
+      [31m-[0m[0m region                                         = "ap-south-2" [90m-> null[0m[0m
+      [31m-[0m[0m tags                                           = {
+          [31m-[0m[0m "Name" = "The-Sanitizer-Private"
+        } [90m-> null[0m[0m
+      [31m-[0m[0m tags_all                                       = {
+          [31m-[0m[0m "Name" = "The-Sanitizer-Private"
+        } [90m-> null[0m[0m
+      [31m-[0m[0m vpc_id                                         = "vpc-058b76a3bef02699f" [90m-> null[0m[0m
+        [90m# (4 unchanged attributes hidden)[0m[0m
+    }
+
+[1m  # aws_subnet.imperial_subnets["The-Training-Grounds"][0m will be [1m[31mdestroyed[0m
+[0m  [31m-[0m[0m resource "aws_subnet" "imperial_subnets" {
+      [31m-[0m[0m arn                                            = "arn:aws:ec2:ap-south-2:086387342200:subnet/subnet-04460a5f2dafef4fb" [90m-> null[0m[0m
+      [31m-[0m[0m assign_ipv6_address_on_creation                = false [90m-> null[0m[0m
+      [31m-[0m[0m availability_zone                              = "ap-south-2b" [90m-> null[0m[0m
+      [31m-[0m[0m availability_zone_id                           = "aps2-az2" [90m-> null[0m[0m
+      [31m-[0m[0m cidr_block                                     = "10.1.1.0/24" [90m-> null[0m[0m
+      [31m-[0m[0m enable_dns64                                   = false [90m-> null[0m[0m
+      [31m-[0m[0m enable_lni_at_device_index                     = 0 [90m-> null[0m[0m
+      [31m-[0m[0m enable_resource_name_dns_a_record_on_launch    = false [90m-> null[0m[0m
+      [31m-[0m[0m enable_resource_name_dns_aaaa_record_on_launch = false [90m-> null[0m[0m
+      [31m-[0m[0m id                                             = "subnet-04460a5f2dafef4fb" [90m-> null[0m[0m
+      [31m-[0m[0m ipv6_native                                    = false [90m-> null[0m[0m
+      [31m-[0m[0m map_customer_owned_ip_on_launch                = false [90m-> null[0m[0m
+      [31m-[0m[0m map_public_ip_on_launch                        = false [90m-> null[0m[0m
+      [31m-[0m[0m owner_id                                       = "086387342200" [90m-> null[0m[0m
+      [31m-[0m[0m private_dns_hostname_type_on_launch            = "ip-name" [90m-> null[0m[0m
+      [31m-[0m[0m region                                         = "ap-south-2" [90m-> null[0m[0m
+      [31m-[0m[0m tags                                           = {
+          [31m-[0m[0m "Name" = "The-Training-Grounds-Private"
+        } [90m-> null[0m[0m
+      [31m-[0m[0m tags_all                                       = {
+          [31m-[0m[0m "Name" = "The-Training-Grounds-Private"
+        } [90m-> null[0m[0m
+      [31m-[0m[0m vpc_id                                         = "vpc-05e6177eed9a8eec4" [90m-> null[0m[0m
+        [90m# (4 unchanged attributes hidden)[0m[0m
+    }
+
+[1m  # aws_subnet.imperial_subnets["The-Vault"][0m will be [1m[31mdestroyed[0m
+[0m  [31m-[0m[0m resource "aws_subnet" "imperial_subnets" {
+      [31m-[0m[0m arn                                            = "arn:aws:ec2:ap-south-2:086387342200:subnet/subnet-0c5139c99e72e15cd" [90m-> null[0m[0m
+      [31m-[0m[0m assign_ipv6_address_on_creation                = false [90m-> null[0m[0m
+      [31m-[0m[0m availability_zone                              = "ap-south-2c" [90m-> null[0m[0m
+      [31m-[0m[0m availability_zone_id                           = "aps2-az3" [90m-> null[0m[0m
+      [31m-[0m[0m cidr_block                                     = "10.254.1.0/24" [90m-> null[0m[0m
+      [31m-[0m[0m enable_dns64                                   = false [90m-> null[0m[0m
+      [31m-[0m[0m enable_lni_at_device_index                     = 0 [90m-> null[0m[0m
+      [31m-[0m[0m enable_resource_name_dns_a_record_on_launch    = false [90m-> null[0m[0m
+      [31m-[0m[0m enable_resource_name_dns_aaaa_record_on_launch = false [90m-> null[0m[0m
+      [31m-[0m[0m id                                             = "subnet-0c5139c99e72e15cd" [90m-> null[0m[0m
+      [31m-[0m[0m ipv6_native                                    = false [90m-> null[0m[0m
+      [31m-[0m[0m map_customer_owned_ip_on_launch                = false [90m-> null[0m[0m
+      [31m-[0m[0m map_public_ip_on_launch                        = false [90m-> null[0m[0m
+      [31m-[0m[0m owner_id                                       = "086387342200" [90m-> null[0m[0m
+      [31m-[0m[0m private_dns_hostname_type_on_launch            = "ip-name" [90m-> null[0m[0m
+      [31m-[0m[0m region                                         = "ap-south-2" [90m-> null[0m[0m
+      [31m-[0m[0m tags                                           = {
+          [31m-[0m[0m "Name" = "The-Vault-Private"
+        } [90m-> null[0m[0m
+      [31m-[0m[0m tags_all                                       = {
+          [31m-[0m[0m "Name" = "The-Vault-Private"
+        } [90m-> null[0m[0m
+      [31m-[0m[0m vpc_id                                         = "vpc-06d19b7c4d0b1d901" [90m-> null[0m[0m
+        [90m# (4 unchanged attributes hidden)[0m[0m
+    }
+
+[1m  # aws_vpc.imperial_vpcs["The-Arsenal"][0m will be [1m[31mdestroyed[0m
+[0m  [31m-[0m[0m resource "aws_vpc" "imperial_vpcs" {
+      [31m-[0m[0m arn                                  = "arn:aws:ec2:ap-south-2:086387342200:vpc/vpc-0ce91e97516300fa7" [90m-> null[0m[0m
+      [31m-[0m[0m assign_generated_ipv6_cidr_block     = false [90m-> null[0m[0m
+      [31m-[0m[0m cidr_block                           = "10.3.0.0/16" [90m-> null[0m[0m
+      [31m-[0m[0m default_network_acl_id               = "acl-0e83919b4a653e5ef" [90m-> null[0m[0m
+      [31m-[0m[0m default_route_table_id               = "rtb-09022978a6b2f5c26" [90m-> null[0m[0m
+      [31m-[0m[0m default_security_group_id            = "sg-0134a380cd06cc995" [90m-> null[0m[0m
+      [31m-[0m[0m dhcp_options_id                      = "dopt-0cde8e53f6b563a0c" [90m-> null[0m[0m
+      [31m-[0m[0m enable_dns_hostnames                 = true [90m-> null[0m[0m
+      [31m-[0m[0m enable_dns_support                   = true [90m-> null[0m[0m
+      [31m-[0m[0m enable_network_address_usage_metrics = false [90m-> null[0m[0m
+      [31m-[0m[0m id                                   = "vpc-0ce91e97516300fa7" [90m-> null[0m[0m
+      [31m-[0m[0m instance_tenancy                     = "default" [90m-> null[0m[0m
+      [31m-[0m[0m ipv6_netmask_length                  = 0 [90m-> null[0m[0m
+      [31m-[0m[0m main_route_table_id                  = "rtb-09022978a6b2f5c26" [90m-> null[0m[0m
+      [31m-[0m[0m owner_id                             = "086387342200" [90m-> null[0m[0m
+      [31m-[0m[0m region                               = "ap-south-2" [90m-> null[0m[0m
+      [31m-[0m[0m tags                                 = {
+          [31m-[0m[0m "Name" = "The-Arsenal"
+        } [90m-> null[0m[0m
+      [31m-[0m[0m tags_all                             = {
+          [31m-[0m[0m "Name" = "The-Arsenal"
+        } [90m-> null[0m[0m
+        [90m# (4 unchanged attributes hidden)[0m[0m
+    }
+
+[1m  # aws_vpc.imperial_vpcs["The-Bridge"][0m will be [1m[31mdestroyed[0m
+[0m  [31m-[0m[0m resource "aws_vpc" "imperial_vpcs" {
+      [31m-[0m[0m arn                                  = "arn:aws:ec2:ap-south-2:086387342200:vpc/vpc-038fab8e6b8424086" [90m-> null[0m[0m
+      [31m-[0m[0m assign_generated_ipv6_cidr_block     = false [90m-> null[0m[0m
+      [31m-[0m[0m cidr_block                           = "10.0.0.0/16" [90m-> null[0m[0m
+      [31m-[0m[0m default_network_acl_id               = "acl-0ea86f6a095660996" [90m-> null[0m[0m
+      [31m-[0m[0m default_route_table_id               = "rtb-0dea2c5550e6ced7e" [90m-> null[0m[0m
+      [31m-[0m[0m default_security_group_id            = "sg-0afccab1305cf55b7" [90m-> null[0m[0m
+      [31m-[0m[0m dhcp_options_id                      = "dopt-0cde8e53f6b563a0c" [90m-> null[0m[0m
+      [31m-[0m[0m enable_dns_hostnames                 = true [90m-> null[0m[0m
+      [31m-[0m[0m enable_dns_support                   = true [90m-> null[0m[0m
+      [31m-[0m[0m enable_network_address_usage_metrics = false [90m-> null[0m[0m
+      [31m-[0m[0m id                                   = "vpc-038fab8e6b8424086" [90m-> null[0m[0m
+      [31m-[0m[0m instance_tenancy                     = "default" [90m-> null[0m[0m
+      [31m-[0m[0m ipv6_netmask_length                  = 0 [90m-> null[0m[0m
+      [31m-[0m[0m main_route_table_id                  = "rtb-0dea2c5550e6ced7e" [90m-> null[0m[0m
+      [31m-[0m[0m owner_id                             = "086387342200" [90m-> null[0m[0m
+      [31m-[0m[0m region                               = "ap-south-2" [90m-> null[0m[0m
+      [31m-[0m[0m tags                                 = {
+          [31m-[0m[0m "Name" = "The-Bridge"
+        } [90m-> null[0m[0m
+      [31m-[0m[0m tags_all                             = {
+          [31m-[0m[0m "Name" = "The-Bridge"
+        } [90m-> null[0m[0m
+        [90m# (4 unchanged attributes hidden)[0m[0m
+    }
+
+[1m  # aws_vpc.imperial_vpcs["The-Outer-Rim"][0m will be [1m[31mdestroyed[0m
+[0m  [31m-[0m[0m resource "aws_vpc" "imperial_vpcs" {
+      [31m-[0m[0m arn                                  = "arn:aws:ec2:ap-south-2:086387342200:vpc/vpc-03a0e214aed5c399b" [90m-> null[0m[0m
+      [31m-[0m[0m assign_generated_ipv6_cidr_block     = false [90m-> null[0m[0m
+      [31m-[0m[0m cidr_block                           = "10.2.0.0/16" [90m-> null[0m[0m
+      [31m-[0m[0m default_network_acl_id               = "acl-062e0cfd189798c68" [90m-> null[0m[0m
+      [31m-[0m[0m default_route_table_id               = "rtb-0e073a13e6f0c129c" [90m-> null[0m[0m
+      [31m-[0m[0m default_security_group_id            = "sg-09130f1a35dba1685" [90m-> null[0m[0m
+      [31m-[0m[0m dhcp_options_id                      = "dopt-0cde8e53f6b563a0c" [90m-> null[0m[0m
+      [31m-[0m[0m enable_dns_hostnames                 = true [90m-> null[0m[0m
+      [31m-[0m[0m enable_dns_support                   = true [90m-> null[0m[0m
+      [31m-[0m[0m enable_network_address_usage_metrics = false [90m-> null[0m[0m
+      [31m-[0m[0m id                                   = "vpc-03a0e214aed5c399b" [90m-> null[0m[0m
+      [31m-[0m[0m instance_tenancy                     = "default" [90m-> null[0m[0m
+      [31m-[0m[0m ipv6_netmask_length                  = 0 [90m-> null[0m[0m
+      [31m-[0m[0m main_route_table_id                  = "rtb-0e073a13e6f0c129c" [90m-> null[0m[0m
+      [31m-[0m[0m owner_id                             = "086387342200" [90m-> null[0m[0m
+      [31m-[0m[0m region                               = "ap-south-2" [90m-> null[0m[0m
+      [31m-[0m[0m tags                                 = {
+          [31m-[0m[0m "Name" = "The-Outer-Rim"
+        } [90m-> null[0m[0m
+      [31m-[0m[0m tags_all                             = {
+          [31m-[0m[0m "Name" = "The-Outer-Rim"
+        } [90m-> null[0m[0m
+        [90m# (4 unchanged attributes hidden)[0m[0m
+    }
+
+[1m  # aws_vpc.imperial_vpcs["The-Sanitizer"][0m will be [1m[31mdestroyed[0m
+[0m  [31m-[0m[0m resource "aws_vpc" "imperial_vpcs" {
+      [31m-[0m[0m arn                                  = "arn:aws:ec2:ap-south-2:086387342200:vpc/vpc-058b76a3bef02699f" [90m-> null[0m[0m
+      [31m-[0m[0m assign_generated_ipv6_cidr_block     = false [90m-> null[0m[0m
+      [31m-[0m[0m cidr_block                           = "10.255.0.0/16" [90m-> null[0m[0m
+      [31m-[0m[0m default_network_acl_id               = "acl-0c5e630c309889b3a" [90m-> null[0m[0m
+      [31m-[0m[0m default_route_table_id               = "rtb-0c0d12c998d18df85" [90m-> null[0m[0m
+      [31m-[0m[0m default_security_group_id            = "sg-0a958a9a6952413fb" [90m-> null[0m[0m
+      [31m-[0m[0m dhcp_options_id                      = "dopt-0cde8e53f6b563a0c" [90m-> null[0m[0m
+      [31m-[0m[0m enable_dns_hostnames                 = true [90m-> null[0m[0m
+      [31m-[0m[0m enable_dns_support                   = true [90m-> null[0m[0m
+      [31m-[0m[0m enable_network_address_usage_metrics = false [90m-> null[0m[0m
+      [31m-[0m[0m id                                   = "vpc-058b76a3bef02699f" [90m-> null[0m[0m
+      [31m-[0m[0m instance_tenancy                     = "default" [90m-> null[0m[0m
+      [31m-[0m[0m ipv6_netmask_length                  = 0 [90m-> null[0m[0m
+      [31m-[0m[0m main_route_table_id                  = "rtb-0c0d12c998d18df85" [90m-> null[0m[0m
+      [31m-[0m[0m owner_id                             = "086387342200" [90m-> null[0m[0m
+      [31m-[0m[0m region                               = "ap-south-2" [90m-> null[0m[0m
+      [31m-[0m[0m tags                                 = {
+          [31m-[0m[0m "Name" = "The-Sanitizer"
+        } [90m-> null[0m[0m
+      [31m-[0m[0m tags_all                             = {
+          [31m-[0m[0m "Name" = "The-Sanitizer"
+        } [90m-> null[0m[0m
+        [90m# (4 unchanged attributes hidden)[0m[0m
+    }
+
+[1m  # aws_vpc.imperial_vpcs["The-Training-Grounds"][0m will be [1m[31mdestroyed[0m
+[0m  [31m-[0m[0m resource "aws_vpc" "imperial_vpcs" {
+      [31m-[0m[0m arn                                  = "arn:aws:ec2:ap-south-2:086387342200:vpc/vpc-05e6177eed9a8eec4" [90m-> null[0m[0m
+      [31m-[0m[0m assign_generated_ipv6_cidr_block     = false [90m-> null[0m[0m
+      [31m-[0m[0m cidr_block                           = "10.1.0.0/16" [90m-> null[0m[0m
+      [31m-[0m[0m default_network_acl_id               = "acl-0b773d2bbbb21d925" [90m-> null[0m[0m
+      [31m-[0m[0m default_route_table_id               = "rtb-0dd799781a228debf" [90m-> null[0m[0m
+      [31m-[0m[0m default_security_group_id            = "sg-04de8fa5b728cfed4" [90m-> null[0m[0m
+      [31m-[0m[0m dhcp_options_id                      = "dopt-0cde8e53f6b563a0c" [90m-> null[0m[0m
+      [31m-[0m[0m enable_dns_hostnames                 = true [90m-> null[0m[0m
+      [31m-[0m[0m enable_dns_support                   = true [90m-> null[0m[0m
+      [31m-[0m[0m enable_network_address_usage_metrics = false [90m-> null[0m[0m
+      [31m-[0m[0m id                                   = "vpc-05e6177eed9a8eec4" [90m-> null[0m[0m
+      [31m-[0m[0m instance_tenancy                     = "default" [90m-> null[0m[0m
+      [31m-[0m[0m ipv6_netmask_length                  = 0 [90m-> null[0m[0m
+      [31m-[0m[0m main_route_table_id                  = "rtb-0dd799781a228debf" [90m-> null[0m[0m
+      [31m-[0m[0m owner_id                             = "086387342200" [90m-> null[0m[0m
+      [31m-[0m[0m region                               = "ap-south-2" [90m-> null[0m[0m
+      [31m-[0m[0m tags                                 = {
+          [31m-[0m[0m "Name" = "The-Training-Grounds"
+        } [90m-> null[0m[0m
+      [31m-[0m[0m tags_all                             = {
+          [31m-[0m[0m "Name" = "The-Training-Grounds"
+        } [90m-> null[0m[0m
+        [90m# (4 unchanged attributes hidden)[0m[0m
+    }
+
+[1m  # aws_vpc.imperial_vpcs["The-Vault"][0m will be [1m[31mdestroyed[0m
+[0m  [31m-[0m[0m resource "aws_vpc" "imperial_vpcs" {
+      [31m-[0m[0m arn                                  = "arn:aws:ec2:ap-south-2:086387342200:vpc/vpc-06d19b7c4d0b1d901" [90m-> null[0m[0m
+      [31m-[0m[0m assign_generated_ipv6_cidr_block     = false [90m-> null[0m[0m
+      [31m-[0m[0m cidr_block                           = "10.254.0.0/16" [90m-> null[0m[0m
+      [31m-[0m[0m default_network_acl_id               = "acl-045c4151d91a1a12d" [90m-> null[0m[0m
+      [31m-[0m[0m default_route_table_id               = "rtb-0d63d019b9b2c94eb" [90m-> null[0m[0m
+      [31m-[0m[0m default_security_group_id            = "sg-06aa666b5c96dd0aa" [90m-> null[0m[0m
+      [31m-[0m[0m dhcp_options_id                      = "dopt-0cde8e53f6b563a0c" [90m-> null[0m[0m
+      [31m-[0m[0m enable_dns_hostnames                 = true [90m-> null[0m[0m
+      [31m-[0m[0m enable_dns_support                   = true [90m-> null[0m[0m
+      [31m-[0m[0m enable_network_address_usage_metrics = false [90m-> null[0m[0m
+      [31m-[0m[0m id                                   = "vpc-06d19b7c4d0b1d901" [90m-> null[0m[0m
+      [31m-[0m[0m instance_tenancy                     = "default" [90m-> null[0m[0m
+      [31m-[0m[0m ipv6_netmask_length                  = 0 [90m-> null[0m[0m
+      [31m-[0m[0m main_route_table_id                  = "rtb-0d63d019b9b2c94eb" [90m-> null[0m[0m
+      [31m-[0m[0m owner_id                             = "086387342200" [90m-> null[0m[0m
+      [31m-[0m[0m region                               = "ap-south-2" [90m-> null[0m[0m
+      [31m-[0m[0m tags                                 = {
+          [31m-[0m[0m "Name" = "The-Vault"
+        } [90m-> null[0m[0m
+      [31m-[0m[0m tags_all                             = {
+          [31m-[0m[0m "Name" = "The-Vault"
+        } [90m-> null[0m[0m
+        [90m# (4 unchanged attributes hidden)[0m[0m
+    }
+
+[1m  # aws_vpc_peering_connection.bridge_to_training[0m will be [1m[31mdestroyed[0m
+[0m  [31m-[0m[0m resource "aws_vpc_peering_connection" "bridge_to_training" {
+      [31m-[0m[0m accept_status = "active" [90m-> null[0m[0m
+      [31m-[0m[0m auto_accept   = true [90m-> null[0m[0m
+      [31m-[0m[0m id            = "pcx-008d33efa0ecfd732" [90m-> null[0m[0m
+      [31m-[0m[0m peer_owner_id = "086387342200" [90m-> null[0m[0m
+      [31m-[0m[0m peer_region   = "ap-south-2" [90m-> null[0m[0m
+      [31m-[0m[0m peer_vpc_id   = "vpc-05e6177eed9a8eec4" [90m-> null[0m[0m
+      [31m-[0m[0m region        = "ap-south-2" [90m-> null[0m[0m
+      [31m-[0m[0m tags          = {
+          [31m-[0m[0m "Name" = "Bridge-to-Training-Peering"
+        } [90m-> null[0m[0m
+      [31m-[0m[0m tags_all      = {
+          [31m-[0m[0m "Name" = "Bridge-to-Training-Peering"
+        } [90m-> null[0m[0m
+      [31m-[0m[0m vpc_id        = "vpc-038fab8e6b8424086" [90m-> null[0m[0m
+
+      [31m-[0m[0m accepter {
+          [31m-[0m[0m allow_remote_vpc_dns_resolution = false [90m-> null[0m[0m
+        }
+
+      [31m-[0m[0m requester {
+          [31m-[0m[0m allow_remote_vpc_dns_resolution = false [90m-> null[0m[0m
+        }
+    }
+
+[1m  # aws_vpc_security_group_ingress_rule.allow_bridge_ssh[0m will be [1m[31mdestroyed[0m
+[0m  [31m-[0m[0m resource "aws_vpc_security_group_ingress_rule" "allow_bridge_ssh" {
+      [31m-[0m[0m arn                    = "arn:aws:ec2:ap-south-2:086387342200:security-group-rule/sgr-07ee368a9a6d85352" [90m-> null[0m[0m
+      [31m-[0m[0m cidr_ipv4              = "0.0.0.0/0" [90m-> null[0m[0m
+      [31m-[0m[0m from_port              = 22 [90m-> null[0m[0m
+      [31m-[0m[0m id                     = "sgr-07ee368a9a6d85352" [90m-> null[0m[0m
+      [31m-[0m[0m ip_protocol            = "tcp" [90m-> null[0m[0m
+      [31m-[0m[0m region                 = "ap-south-2" [90m-> null[0m[0m
+      [31m-[0m[0m security_group_id      = "sg-00412fdf61a0d557d" [90m-> null[0m[0m
+      [31m-[0m[0m security_group_rule_id = "sgr-07ee368a9a6d85352" [90m-> null[0m[0m
+      [31m-[0m[0m tags_all               = {} [90m-> null[0m[0m
+      [31m-[0m[0m to_port                = 22 [90m-> null[0m[0m
+    }
+
+[1mPlan:[0m [0m0 to add, 0 to change, 28 to destroy.
+
+Changes to Outputs:
+  [31m-[0m[0m validation_region = "ap-south-2" [90m-> null[0m[0m
+[33m╷[0m[0m
+[33m│[0m [0m[1m[33mWarning: [0m[0m[1mDeprecated attribute[0m
+[33m│[0m [0m
+[33m│[0m [0m[0m  on main.tf line 154, in output "validation_region":
+[33m│[0m [0m 154:   value       = data.aws_region.current[4m.name[0m[0m
+[33m│[0m [0m
+[33m│[0m [0mThe attribute "name" is deprecated. Refer to the provider documentation for details.
+[33m╵[0m[0m
+[90m
+─────────────────────────────────────────────────────────────────────────────[0m
+
+Note: You didn't use the -out option to save this plan, so Terraform can't
+guarantee to take exactly these actions if you run "terraform apply" now.

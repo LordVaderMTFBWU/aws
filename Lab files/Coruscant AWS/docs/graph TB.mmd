@@ -1,0 +1,38 @@
+graph TB
+    %% AWS Accounts and EC2 Instances
+    subgraph AWS_Accounts
+        A[13 AWS Accounts] 
+        A --> B[Account 1]
+        A --> C[Account 2]
+        A --> D[Other 11 Accounts]
+        
+        B --> E[80 EC2 Instances]
+        C --> F[80 EC2 Instances]
+        D --> G[40 EC2 Instances]
+    end
+
+    %% Commvault Components
+    subgraph Commvault
+        H[Commvault SaaS]:::commvault
+        I((Commvault VSA + Backup Gateway Deployed in Customer Environment)):::commvault_agent
+        J[(Commvault S3 Connector)]:::commvault_connector
+        K[(Commvault Cloud Library)]:::commvault_library
+        
+        H --> I
+        H --> J
+        H --> K
+    end
+    
+    I --> L[(Commvault AGP Storage)]:::agp_storage
+
+    %% Styles
+    classDef commvault fill:#f9f,stroke:#333,stroke-width:4px;
+    classDef commvault_agent fill:#bbf,stroke:#333,stroke-width:4px;
+    classDef commvault_connector fill:#bff,stroke:#333,stroke-width:4px;
+    classDef commvault_library fill:#ffc,stroke:#333,stroke-width:4px;
+    classDef agp_storage fill:#fcf,stroke:#333,stroke-width:4px;
+
+    %% Connect EC2 Instances to Commvault SaaS
+    E --> H
+    F --> H
+    G --> H

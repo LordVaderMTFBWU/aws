@@ -1,0 +1,74 @@
+AWSTemplateFormatVersion: '2010-09-09'
+Description: 'Imperial Fleet Infrastructure - Full VPC and Subnet Deployment'
+
+Resources:
+  # --- 1. THE BRIDGE (Hub) ---
+  TheBridgeVPC:
+    Type: 'AWS::EC2::VPC'
+    Properties:
+      CidrBlock: 10.0.0.0/16
+      Tags: [{Key: Name, Value: The-Bridge}]
+
+  BridgePublicSubnet:
+    Type: 'AWS::EC2::Subnet'
+    Properties:
+      VpcId: !Ref TheBridgeVPC
+      CidrBlock: 10.0.1.0/24
+      AvailabilityZone: !Select [ 0, !GetAZs '' ]
+      Tags: [{Key: Name, Value: Bridge-Public}]
+
+  # --- 2. THE TRAINING GROUNDS (Dev) ---
+  TrainingGroundsVPC:
+    Type: 'AWS::EC2::VPC'
+    Properties:
+      CidrBlock: 10.1.0.0/16
+      Tags: [{Key: Name, Value: The-Training-Grounds}]
+
+  TrainingSubnet:
+    Type: 'AWS::EC2::Subnet'
+    Properties:
+      VpcId: !Ref TrainingGroundsVPC
+      CidrBlock: 10.1.1.0/24
+      Tags: [{Key: Name, Value: Training-Private}]
+
+  # --- 3. THE OUTER RIM (Prod) ---
+  OuterRimVPC:
+    Type: 'AWS::EC2::VPC'
+    Properties:
+      CidrBlock: 10.2.0.0/16
+      Tags: [{Key: Name, Value: The-Outer-Rim}]
+
+  OuterRimSubnet:
+    Type: 'AWS::EC2::Subnet'
+    Properties:
+      VpcId: !Ref OuterRimVPC
+      CidrBlock: 10.2.1.0/24
+      Tags: [{Key: Name, Value: OuterRim-Private}]
+
+  # --- 4. THE ARSENAL (Shared) ---
+  ArsenalVPC:
+    Type: 'AWS::EC2::VPC'
+    Properties:
+      CidrBlock: 10.3.0.0/16
+      Tags: [{Key: Name, Value: The-Arsenal}]
+
+  ArsenalSubnet:
+    Type: 'AWS::EC2::Subnet'
+    Properties:
+      VpcId: !Ref ArsenalVPC
+      CidrBlock: 10.3.1.0/24
+      Tags: [{Key: Name, Value: Arsenal-Private}]
+
+  # --- 5. THE VAULT (Backup) ---
+  TheVaultVPC:
+    Type: 'AWS::EC2::VPC'
+    Properties:
+      CidrBlock: 10.254.0.0/16
+      Tags: [{Key: Name, Value: The-Vault}]
+
+  VaultSubnet:
+    Type: 'AWS::EC2::Subnet'
+    Properties:
+      VpcId: !Ref TheVaultVPC
+      CidrBlock: 10.254.1.0/24
+      Tags: [{Key: Name, Value: Vault-Private}]

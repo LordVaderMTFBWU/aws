@@ -1,0 +1,393 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>AWS Quest - The Complete Architect</title>
+    <script src="https://cdn.jsdelivr.net/npm/phaser@3.60.0/dist/phaser-arcade-physics.min.js"></script>
+    <style>
+        body { margin: 0; display: flex; justify-content: center; align-items: center; height: 100vh; background-color: #232f3e; color: white; font-family: monospace; }
+        #game-container { box-shadow: 0 0 20px #ff9900; }
+    </style>
+</head>
+<body>
+<div id="game-container"></div>
+<script>
+// --- GLOBAL CONFIG & STATE ---
+const gameState = {
+    score: 0,
+    budget: 1000,
+    currentLevel: 0,
+    musicOn: true,
+    sfxOn: true,
+    highScores: JSON.parse(localStorage.getItem('awsQuestHighScores')) || []
+};
+
+// --- REDESIGNED LEVEL DATA (Fixed Jump Arcs & Scaling) ---
+const levelData = [
+    {
+        name: "Region 1: Coruscant (Compute & Storage)",
+        platforms: [[400, 568, 2], [600, 420, 0.5], [400, 280, 0.5], [200, 140, 0.5]],
+        bugs: [[400, 500, 100]],
+        coins: [[600, 370], [400, 230], [200, 90]],
+        tips: [
+            {x: 650, y: 520, img: 's3', msg: 'S3: Object storage for backups and media.'},
+            {x: 600, y: 370, img: 'ec2', msg: 'EC2: Your virtual servers in the cloud.'}
+        ],
+        goal: [200, 90]
+    },
+    {
+        name: "Region 2: Mustafar (Networking & Security)",
+        platforms: [[400, 568, 2], [200, 450, 0.5], [400, 320, 0.5], [600, 200, 0.5], [400, 80, 0.5]],
+        bugs: [[200, 420, 100], [600, 170, 120]],
+        coins: [[200, 400], [400, 270], [600, 150], [400, 30]],
+        tips: [
+            {x: 200, y: 400, img: 'vpc', msg: 'VPC: Your private network slice in AWS. Keeps traffic isolated.'},
+            {x: 600, y: 150, img: 'iam', msg: 'Security Groups: The virtual firewalls for your EC2 instances.'}
+        ],
+        goal: [400, 30]
+    },
+    {
+        name: "Region 3: Tatooine (Databases)",
+        platforms: [[400, 568, 2], [700, 450, 0.5], [400, 320, 0.5], [100, 200, 0.5], [400, 100, 0.5]],
+        bugs: [[200, 500, 100], [400, 290, 180], [700, 420, 90]],
+        coins: [[700, 400], [400, 270], [100, 150], [400, 50]],
+        tips: [
+            {x: 700, y: 400, img: 'rds', msg: 'RDS: Managed relational databases (SQL).'},
+            {x: 400, y: 270, img: 'ddb', msg: 'DynamoDB: Fast, NoSQL key-value database.'}
+        ],
+        goal: [400, 50]
+    },
+    {
+        name: "Region 4: NemoClaw (Serverless)",
+        platforms: [[400, 568, 2], [150, 450, 0.5], [400, 350, 0.5], [650, 250, 0.5], [400, 150, 0.5]],
+        bugs: [[400, 500, 200], [400, 320, 200]],
+        coins: [[150, 400], [400, 300], [650, 200], [400, 100]],
+        tips: [
+            {x: 150, y: 400, img: 'lambda', msg: 'Lambda: Run code without thinking about servers! Pays only for execution.'},
+            {x: 650, y: 200, img: 'api', msg: 'API Gateway: The front door for your serverless applications.'}
+        ],
+        goal: [400, 100]
+    },
+    {
+        name: "Region 5: Sandbox C-3PO (IaC & Automation)",
+        platforms: [[400, 568, 2], [650, 480, 0.5], [400, 380, 0.5], [150, 280, 0.5], [400, 180, 0.5], [650, 80, 0.5]],
+        bugs: [[400, 500, 250], [400, 350, 150]], 
+        coins: [[650, 430], [400, 330], [150, 230], [400, 130], [650, 30]],
+        tips: [
+            {x: 650, y: 430, img: 'cfn', msg: 'Terraform / CloudFormation: Infrastructure as Code.'},
+            {x: 150, y: 230, img: 'crossplane', msg: 'Crossplane: Build your own cloud control plane using Kubernetes.'}
+        ],
+        goal: [650, 30]
+    }
+];
+
+// --- BOOT SCENE (Loading Assets) ---
+class BootScene extends Phaser.Scene {
+    constructor() { super('BootScene'); }
+    preload() {
+        // Visuals
+        this.load.image('sky', 'https://labs.phaser.io/assets/skies/space3.png');
+        this.load.image('platform', 'https://labs.phaser.io/assets/sprites/platform.png');
+        this.load.spritesheet('architect', 'https://labs.phaser.io/assets/sprites/dude.png', { frameWidth: 32, frameHeight: 48 });
+        this.load.image('bug', 'https://img.icons8.com/color/48/bug.png');
+        this.load.image('coin', 'https://labs.phaser.io/assets/sprites/coin.png');
+        this.load.image('deploy', 'https://img.icons8.com/color/48/launched-rocket.png');
+        
+        // AWS Icons
+        this.load.image('s3', 'https://img.icons8.com/color/48/amazon-s3.png'); 
+        this.load.image('ec2', 'https://img.icons8.com/color/48/amazon-ec2.png'); 
+        this.load.image('iam', 'https://img.icons8.com/fluency/48/user-shield.png');
+        this.load.image('vpc', 'https://img.icons8.com/color/48/networking-manager.png');
+        this.load.image('rds', 'https://img.icons8.com/color/48/database.png');
+        this.load.image('ddb', 'https://img.icons8.com/color/48/active-directory.png');
+        this.load.image('lambda', 'https://img.icons8.com/color/48/lambda.png');
+        this.load.image('api', 'https://img.icons8.com/color/48/api-settings.png');
+        this.load.image('cfn', 'https://img.icons8.com/color/48/source-code.png');
+        this.load.image('crossplane', 'https://img.icons8.com/color/48/kubernetes.png');
+
+        // Audio
+        this.load.audio('bgm', 'https://labs.phaser.io/assets/audio/oedipus_ark_pandora.mp3');
+        this.load.audio('jump', 'https://labs.phaser.io/assets/audio/SoundEffects/jump.wav');
+        this.load.audio('coinSfx', 'https://labs.phaser.io/assets/audio/SoundEffects/pickup.wav');
+        this.load.audio('hit', 'https://labs.phaser.io/assets/audio/SoundEffects/squit.wav');
+        this.load.audio('win', 'https://labs.phaser.io/assets/audio/SoundEffects/key.wav');
+    }
+    create() {
+        this.scene.start('MenuScene');
+    }
+}
+
+// --- MENU SCENE ---
+class MenuScene extends Phaser.Scene {
+    constructor() { super('MenuScene'); }
+    create() {
+        this.add.tileSprite(400, 300, 800, 600, 'sky');
+        
+        this.add.text(400, 150, 'AWS QUEST', { fontSize: '64px', fill: '#ff9900', fontStyle: 'bold' }).setOrigin(0.5);
+        this.add.text(400, 220, 'The Architect\'s Journey', { fontSize: '24px', fill: '#fff' }).setOrigin(0.5);
+
+        // High Score
+        const bestScore = gameState.highScores.length > 0 ? Math.max(...gameState.highScores) : 0;
+        this.add.text(400, 280, 'High Score: ' + bestScore, { fontSize: '20px', fill: '#0f0' }).setOrigin(0.5);
+
+        // Start Button
+        const startBtn = this.add.text(400, 350, '[ START GAME ]', { fontSize: '32px', fill: '#fff' })
+            .setOrigin(0.5).setInteractive({ useHandCursor: true });
+            
+        startBtn.on('pointerdown', () => {
+            gameState.score = 0;
+            gameState.budget = 1000;
+            gameState.currentLevel = 0;
+            
+            if (gameState.musicOn) {
+                try {
+                    if (this.cache.audio.exists('bgm') && !this.sound.get('bgm')) {
+                        this.sound.play('bgm', { loop: true, volume: 0.3 });
+                    }
+                } catch (e) { console.warn("BGM Error:", e); }
+            }
+            this.scene.start('LevelScene');
+        });
+
+        // Toggles
+        const musicTxt = this.add.text(400, 430, 'Music: ' + (gameState.musicOn ? 'ON' : 'OFF'), { fontSize: '24px', fill: '#aaa' })
+            .setOrigin(0.5).setInteractive({ useHandCursor: true });
+            
+        musicTxt.on('pointerdown', () => {
+            gameState.musicOn = !gameState.musicOn;
+            musicTxt.setText('Music: ' + (gameState.musicOn ? 'ON' : 'OFF'));
+            if (!gameState.musicOn) {
+                this.sound.stopAll();
+            } else {
+                try {
+                    if (this.cache.audio.exists('bgm')) {
+                        this.sound.play('bgm', { loop: true, volume: 0.3 });
+                    }
+                } catch(e) { console.warn("BGM Error:", e); }
+            }
+        });
+
+        const sfxTxt = this.add.text(400, 480, 'SFX: ' + (gameState.sfxOn ? 'ON' : 'OFF'), { fontSize: '24px', fill: '#aaa' })
+            .setOrigin(0.5).setInteractive({ useHandCursor: true });
+        sfxTxt.on('pointerdown', () => {
+            gameState.sfxOn = !gameState.sfxOn;
+            sfxTxt.setText('SFX: ' + (gameState.sfxOn ? 'ON' : 'OFF'));
+        });
+    }
+}
+
+// --- MAIN GAME SCENE ---
+class LevelScene extends Phaser.Scene {
+    constructor() { super('LevelScene'); }
+
+    create() {
+        this.isPaused = false;
+        const level = levelData[gameState.currentLevel];
+
+        // Background
+        this.cloudBackground = this.add.tileSprite(400, 300, 800, 600, 'sky');
+        this.add.text(20, 580, level.name, { fontSize: '16px', fill: '#999' });
+
+        // Platforms
+        let platforms = this.physics.add.staticGroup();
+        level.platforms.forEach(p => {
+            platforms.create(p[0], p[1], 'platform').setScale(p[2]).refreshBody();
+        });
+
+        // Player
+        this.player = this.physics.add.sprite(100, 450, 'architect');
+        this.player.setBounce(0.2);
+        this.player.setCollideWorldBounds(true);
+        this.physics.add.collider(this.player, platforms);
+
+        // Animations
+        if (!this.anims.exists('left')) {
+            this.anims.create({ key: 'left', frames: this.anims.generateFrameNumbers('architect', { start: 0, end: 3 }), frameRate: 10, repeat: -1 });
+            this.anims.create({ key: 'turn', frames: [ { key: 'architect', frame: 4 } ], frameRate: 20 });
+            this.anims.create({ key: 'right', frames: this.anims.generateFrameNumbers('architect', { start: 5, end: 8 }), frameRate: 10, repeat: -1 });
+        }
+
+        // Coins
+        this.coins = this.physics.add.group();
+        level.coins.forEach(c => { this.coins.create(c[0], c[1], 'coin'); });
+        this.physics.add.collider(this.coins, platforms);
+        this.physics.add.overlap(this.player, this.coins, this.collectCoin, null, this);
+
+        // Tips
+        this.knowledgeTips = this.physics.add.staticGroup();
+        level.tips.forEach(t => {
+            let item = this.knowledgeTips.create(t.x, t.y, t.img);
+            item.setData('msg', t.msg);
+        });
+        this.physics.add.overlap(this.player, this.knowledgeTips, this.showTip, null, this);
+
+        // Goal
+        this.goal = this.physics.add.staticSprite(level.goal[0], level.goal[1], 'deploy');
+        this.physics.add.overlap(this.player, this.goal, this.winLevel, null, this);
+
+        // Enemies
+        this.bugs = this.physics.add.group();
+        level.bugs.forEach(b => {
+            let bug = this.bugs.create(b[0], b[1], 'bug');
+            bug.setBounce(1);
+            bug.setCollideWorldBounds(true);
+            bug.setVelocityX(b[2]);
+        });
+        this.physics.add.collider(this.bugs, platforms);
+        this.physics.add.overlap(this.player, this.bugs, this.hitBug, null, this);
+
+        // UI
+        this.hudText = this.add.text(16, 16, `Budget: $${gameState.budget} | Score: ${gameState.score}`, { fontSize: '20px', fill: '#fff', backgroundColor: '#000', padding: {x:10, y:5} }).setScrollFactor(0);
+        
+        this.uiText = this.add.text(400, 300, '', { fontSize: '18px', fill: '#fff', backgroundColor: '#ff9900', color: '#232f3e', padding: { x: 20, y: 20 }, align: 'center', wordWrap: { width: 500 }, stroke: '#000', strokeThickness: 2 }).setOrigin(0.5).setVisible(false).setDepth(10);
+
+        // Budget Drain
+        this.timerEvent = this.time.addEvent({ delay: 1000, callback: () => {
+            if (!this.isPaused && gameState.budget > 0) {
+                gameState.budget -= 10;
+                this.updateHUD();
+                if (gameState.budget <= 0) this.gameOver();
+            }
+        }, loop: true });
+
+        // Controls
+        this.cursors = this.input.keyboard.createCursorKeys();
+        this.input.keyboard.on('keydown-SPACE', () => {
+            if (this.isPaused && gameState.budget > 0 && this.uiText.text.includes("[Press SPACE")) {
+                this.uiText.setVisible(false);
+                this.isPaused = false;
+                this.physics.resume();
+            }
+        });
+    }
+
+    updateHUD() {
+        this.hudText.setText(`Budget: $${gameState.budget} | Score: ${gameState.score}`);
+    }
+
+    playSound(key) { 
+        try {
+            if (gameState.sfxOn && this.cache.audio.exists(key)) {
+                this.sound.play(key); 
+            }
+        } catch (e) {
+            console.warn("Audio playback skipped for:", key, e);
+        }
+    }
+
+    collectCoin(player, coin) {
+        coin.destroy();
+        this.playSound('coinSfx');
+        gameState.score += 100;
+        this.updateHUD();
+    }
+
+    showTip(player, item) {
+        this.uiText.setText(item.getData('msg') + "\n\n[Press SPACE to Continue]");
+        this.uiText.setStyle({ backgroundColor: '#ff9900' });
+        this.uiText.setVisible(true);
+        this.isPaused = true;
+        this.physics.pause(); 
+        player.anims.play('turn'); 
+        item.destroy(); 
+    }
+
+    hitBug(player, bug) {
+        if (this.isPaused) return;
+        this.playSound('hit');
+        gameState.budget -= 200; 
+        this.updateHUD();
+        player.setTint(0xff0000);
+        this.physics.pause();
+        this.isPaused = true;
+        bug.destroy();
+
+        setTimeout(() => {
+            if (gameState.budget > 0) {
+                player.clearTint();
+                this.physics.resume();
+                this.isPaused = false;
+            } else {
+                this.gameOver();
+            }
+        }, 500);
+    }
+
+    winLevel(player, goalNode) {
+        if (this.isPaused) return;
+        this.timerEvent.remove();
+        this.playSound('win');
+        
+        gameState.currentLevel++;
+        gameState.score += gameState.budget;
+
+        if (gameState.currentLevel >= levelData.length) {
+            gameState.highScores.push(gameState.score);
+            localStorage.setItem('awsQuestHighScores', JSON.stringify(gameState.highScores));
+            this.scene.start('MenuScene'); 
+            alert("YOU ARE A MASTER ARCHITECT! Final Score: " + gameState.score);
+        } else {
+            this.uiText.setText("ARCHITECTURE DEPLOYED!\nStarting next region...\n\n[Press SPACE to Continue]");
+            this.uiText.setStyle({ backgroundColor: '#28a745' });
+            this.uiText.setVisible(true);
+            this.physics.pause();
+            player.setTint(0x00ff00);
+            this.isPaused = true;
+            
+            this.input.keyboard.once('keydown-SPACE', () => {
+                this.scene.restart(); 
+            });
+        }
+    }
+
+    gameOver() {
+        this.timerEvent.remove();
+        this.playSound('hit');
+        this.uiText.setText("GAME OVER!\nYou ran out of Cloud Budget.\n\n[Click here to exit to Menu]");
+        this.uiText.setStyle({ backgroundColor: '#ff0000' });
+        this.uiText.setVisible(true);
+        this.uiText.setInteractive({ useHandCursor: true });
+        this.uiText.on('pointerdown', () => { this.scene.start('MenuScene'); });
+        
+        this.physics.pause();
+        this.player.setTint(0xff0000);
+        this.isPaused = true;
+    }
+
+    update() {
+        if (this.isPaused) return;
+
+        if (this.cursors.left.isDown) {
+            this.player.setVelocityX(-160);
+            this.player.anims.play('left', true);
+            this.cloudBackground.tilePositionX -= 0.5;
+        } 
+        else if (this.cursors.right.isDown) {
+            this.player.setVelocityX(160);
+            this.player.anims.play('right', true);
+            this.cloudBackground.tilePositionX += 0.5;
+        } 
+        else {
+            this.player.setVelocityX(0);
+            this.player.anims.play('turn');
+            this.cloudBackground.tilePositionX += 0.1;
+        }
+
+        if (Phaser.Input.Keyboard.JustDown(this.cursors.up) && this.player.body.touching.down) {
+            this.player.setVelocityY(-330);
+            this.playSound('jump');
+        }
+    }
+}
+
+// --- INITIALIZE GAME ---
+const config = {
+    type: Phaser.AUTO, width: 800, height: 600, parent: 'game-container',
+    physics: { default: 'arcade', arcade: { gravity: { y: 300 }, debug: false } },
+    scene: [BootScene, MenuScene, LevelScene]
+};
+const game = new Phaser.Game(config);
+</script>
+</body>
+</html>

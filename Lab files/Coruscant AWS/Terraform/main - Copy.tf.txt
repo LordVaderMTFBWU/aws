@@ -1,0 +1,253 @@
+# Terraform Configuration for Imperial Fleet AWS Infrastructure
+# This Terraform file defines the infrastructure as code for creating multiple VPCs and subnets
+# in AWS, representing different sectors of the Imperial Fleet. It uses Terraform's declarative
+# approach to provision cloud resources in a repeatable and version-controlled manner.
+# The configuration creates 6 VPCs with unique CIDR blocks and one private subnet per VPC.
+# Prerequisites: Terraform installed, AWS credentials configured, appropriate permissions.
+
+# 1. THE CONNECTION
+# This block configures the AWS provider, which tells Terraform how to connect to AWS.
+# The region specifies where the resources will be created (ap-south-2 is Asia Pacific South 2).
+provider "aws" {
+  region = "ap-south-2"
+}
+
+# 2. THE BLUEPRINT DATA (Variables)
+# Variables in Terraform allow you to parameterize your configuration.
+# This variable defines a map of VPC names to their corresponding CIDR blocks.
+# Each key is the VPC name (e.g., "The-Bridge"), and each value is the IP address range (e.g., "10.0.0.0/16").
+# The default values are hardcoded here, but could be overridden when running Terraform.
+variable "vpc_configs" {
+  default = {
+    "The-Bridge"           = "10.0.0.0/16"  # Command center VPC with 65,536 IP addresses
+    "The-Training-Grounds" = "10.1.0.0/16"  # Training and development environment
+    "The-Outer-Rim"        = "10.2.0.0/16"  # Edge/DMZ network zone
+    "The-Arsenal"          = "10.3.0.0/16"  # Security and encryption resources
+    "The-Vault"            = "10.254.0.0/16" # Secure data storage and backups
+    "The-Sanitizer"        = "10.255.0.0/16" # Additional security/cleanup VPC
+  }
+}
+
+# 3. THE VPC MANIFEST (The Loop)
+# This resource block defines AWS VPCs using Terraform's for_each meta-argument.
+# for_each iterates over the vpc_configs map, creating one VPC for each entry.
+# Each VPC gets its CIDR block from the map value, and is tagged with the map key as the name.
+# enable_dns_support and enable_dns_hostnames allow DNS resolution within the VPC.
+resource "aws_vpc" "imperial_vpcs" {
+  for_each             = var.vpc_configs
+  cidr_block           = each.value
+  enable_dns_support   = true
+  enable_dns_hostnames = true
+
+  tags = {
+    Name = each.key  # Tags the VPC with its sector name for easy identification
+  }
+}
+
+# 4. THE SUBNET MANIFEST
+# This creates one private subnet for each VPC automatically.
+# The for_each iterates over the created VPCs, ensuring one subnet per VPC.
+# vpc_id references the ID of each VPC created above.
+# cidr_block uses Terraform's cidrsubnet function to calculate a subnet CIDR:
+#   - Takes the VPC's CIDR (e.g., 10.0.0.0/16)
+#   - Adds 8 bits to the mask (/16 becomes /24)
+#   - Uses index 1 to create 10.x.1.0/24 (e.g., 10.0.1.0/24 for The-Bridge)
+# This results in 256 IP addresses per subnet, suitable for private resources.
+resource "aws_subnet" "imperial_subnets" {
+  for_each   = aws_vpc.imperial_vpcs
+  vpc_id     = each.value.id
+  cidr_block = cidrsubnet(each.value.cidr_block, 8, 1) # Auto-calculates 10.x.1.0/24
+
+  tags = {
+    Name = "${each.key}-Private"  # Names each subnet as "VPCName-Private"
+  }
+}
+############ BLOCK FOR STANDING UP THE EC2 INSTANCES ############
+
+# 1. THE DATA SOURCE (Finding the latest Amazon Linux)
+# A "data" block allows Terraform to read information outside of its managed resources.
+# Here, we are querying AWS for an Amazon Machine Image (AMI) to use for our EC2 instances.
+# We set "most_recent = true" to get the newest version available.
+# We limit the search to images officially owned by "amazon".
+# The "filter" guarantees we pick the standard Amazon Linux 2023 image for x86_64 architectures.
+data "aws_ami" "amazon_linux_2023" {
+  most_recent = true
+  owners      = ["amazon"]
+  filter {
+    name   = "name"
+    values = ["al2023-ami-2023*-x86_64"]
+  }
+}
+
+# 2. THE SCOUT SHIPS (EC2 Instances)
+# This resource block creates a specific virtual machine (EC2 instance) inside AWS.
+# "aws_instance.bridge_scout" will be placed specifically into "The-Bridge" VPC.
+resource "aws_instance" "bridge_scout" {
+  # References the ID of the Amazon Linux 2023 Image discovered by the data block above.
+  ami           = data.aws_ami.amazon_linux_2023.id
+  
+  # Defines the computing power. "t3.micro" is a small, general-purpose instance type.
+  instance_type = "t3.micro"
+  
+  # Associates this instance with "The-Bridge" private subnet we dynamically created earlier.
+  subnet_id     = aws_subnet.imperial_subnets["The-Bridge"].id
+  
+  # Attaches the specific security group generated for "The-Bridge" VPC.
+  vpc_security_group_ids = [aws_security_group.imperial_sg["The-Bridge"].id]
+
+  # Attaches the IAM Instance Profile to allow secure, keyless terminal access via AWS SSM.
+  iam_instance_profile        = aws_iam_instance_profile.ssm_profile.id
+  
+  # Assigns a public IP so the instance can reach the internet and communicate with SSM endpoints.
+  associate_public_ip_address = true 
+
+  # Tags the newly provisioned machine with a human-readable name.
+  tags = { Name = "Bridge-Scout" }
+}
+
+# Identical setup to the instance above, but this one is deliberately launched into 
+# a different isolated environment: "The-Training-Grounds" VPC.
+resource "aws_instance" "training_scout" {
+  ami           = data.aws_ami.amazon_linux_2023.id
+  instance_type = "t3.micro"
+  
+  # Placed inside "The-Training-Grounds" private subnet instead.
+  subnet_id     = aws_subnet.imperial_subnets["The-Training-Grounds"].id
+  
+  # Uses the specific security group created for "The-Training-Grounds" VPC.
+  vpc_security_group_ids = [aws_security_group.imperial_sg["The-Training-Grounds"].id]
+
+  tags = { Name = "Training-Scout" }
+}
+
+# 3. THE SHIELD GENERATORS (Security Groups)
+# Security Groups act as virtual firewalls for EC2 instances, controlling incoming and outgoing traffic.
+# Instead of manually creating one for every VPC, we use "for_each" to loop over all our created VPCs
+# and automatically generate one custom Security Group per VPC.
+resource "aws_security_group" "imperial_sg" {
+  for_each = aws_vpc.imperial_vpcs
+  
+  # Names the security group dynamically based on the VPC name (e.g., "The-Bridge-sg").
+  name     = "${each.key}-sg"
+  
+  # Attaches the security group to the corresponding VPC loop ID.
+  vpc_id   = each.value.id
+
+  # INGRESS RULES: Define acceptable incoming network traffic.
+  # Allow ICMP (Ping) from anywhere within the 10.0.0.0/8 range.
+  # (Note: This is allowed at the SG level, but standard cross-VPC communication 
+  # will still fail at the network level without Peering or a Transit Gateway).
+  ingress {
+    from_port   = -1  # -1 represents all ICMP types
+    to_port     = -1  # -1 represents all ICMP codes
+    protocol    = "icmp"
+    cidr_blocks = ["10.0.0.0/8"]
+  }
+
+  # EGRESS RULES: Define acceptable outgoing network traffic.
+  # Allowing all outbound traffic (0.0.0.0/0 on any port/protocol "-1").
+  # This lets the servers initiate connections outbound over the network.
+  egress {
+    from_port   = 0
+    to_port     = 0
+    protocol    = "-1"
+    cidr_blocks = ["0.0.0.0/0"]
+  }
+}
+
+# 1. THE STEALTH DOCKING PORT (Instance Connect Endpoint)
+resource "aws_ec2_instance_connect_endpoint" "bridge_eice" {
+  subnet_id          = aws_subnet.imperial_subnets["The-Bridge"].id
+  security_group_ids = [aws_security_group.imperial_sg["The-Bridge"].id]
+  tags               = { Name = "Bridge-EICE" }
+}
+
+# 2. UPDATE SECURITY GROUP (Allow EICE to talk to the Instance)
+resource "aws_vpc_security_group_ingress_rule" "allow_eice_ssh" {
+  security_group_id = aws_security_group.imperial_sg["The-Bridge"].id
+  from_port         = 22
+  to_port           = 22
+  ip_protocol       = "tcp"
+  cidr_blocks       = ["0.0.0.0/0"] # In reality, EICE proxies this securely
+}
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+/*
+############## UPDATING THE CODE TO NOW HAVE INTERNET GATEWAY, ROUTE TABLES, AND PROVIDE ENTRY POINT VIA IAM AND SSM ##############
+
+# 1. THE DOCKING PORT (Internet Gateway)
+# An Internet Gateway (IGW) allows resources inside the VPC to access the internet.
+# Here we attach an IGW exclusively to "The-Bridge" VPC to let its elements break out.
+resource "aws_internet_gateway" "bridge_igw" {
+  vpc_id = aws_vpc.imperial_vpcs["The-Bridge"].id
+  tags   = { Name = "Bridge-Gateway" }
+}
+
+# 2. THE PUBLIC ROUTE TABLE
+# A Route Table acts as a set of rules, determining where network traffic from a subnet is directed.
+resource "aws_route_table" "bridge_public_rt" {
+  vpc_id = aws_vpc.imperial_vpcs["The-Bridge"].id
+
+  # This specific route rule directs all internet-bound traffic (0.0.0.0/0) 
+  # to flow through our newly created Internet Gateway.
+  route {
+    cidr_block = "0.0.0.0/0"
+    gateway_id = aws_internet_gateway.bridge_igw.id
+  }
+
+  tags = { Name = "Bridge-Public-RT" }
+}
+
+# Associate the Public Route Table with the Bridge Subnet
+# Without an explicit association, a subnet defaults to using the VPC's main route table.
+# We map "The-Bridge" subnet directly to our new Public Route table, 
+# effectively converting "The-Bridge" from a Private Subnet into a Public Subnet.
+resource "aws_route_table_association" "bridge_pub_assoc" {
+  subnet_id      = aws_subnet.imperial_subnets["The-Bridge"].id
+  route_table_id = aws_route_table.bridge_public_rt.id
+}
+
+# 3. THE IMPERIAL CLEARANCE (IAM Role for SSM)
+# AWS Systems Manager (SSM) lets us securely access the EC2 instance terminal 
+# from our browser or CLI directly, without needing SSH keys or opening inbound port 22.
+# First, we create an IAM Role that EC2 instances can "assume" (take on the identity of).
+resource "aws_iam_role" "ssm_role" {
+  name = "Imperial-SSM-Role"
+
+  # The Trust Policy dictates that ONLY the EC2 service is allowed to assume this role.
+  assume_role_policy = jsonencode({
+    Version = "2012-10-17"
+    Statement = [{
+      Action = "sts:AssumeRole"
+      Effect = "Allow"
+      Principal = { Service = "ec2.amazonaws.com" }
+    }]
+  })
+}
+
+# Attach AWS's pre-built SSM policy to our custom role.
+# "AmazonSSMManagedInstanceCore" provides all necessary permissions for SSM Session Manager connections.
+resource "aws_iam_role_policy_attachment" "ssm_attach" {
+  role       = aws_iam_role.ssm_role.name
+  policy_arn = "arn:aws:iam::aws:policy/AmazonSSMManagedInstanceCore"
+}
+
+# Lastly, EC2 instances cannot use raw IAM Roles directly; they require an "Instance Profile".
+# This profile acts as a wrapper/container for the IAM Role we created above.
+resource "aws_iam_instance_profile" "ssm_profile" {
+  name = "Imperial-Instance-Profile"
+  role = aws_iam_role.ssm_role.name
+}
+*/

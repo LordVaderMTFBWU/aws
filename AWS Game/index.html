@@ -1,0 +1,287 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>AWS Quest - Architect's Journey</title>
+    <script src="https://cdn.jsdelivr.net/npm/phaser@3.60.0/dist/phaser-arcade-physics.min.js"></script>
+    <style>
+        body {
+            margin: 0;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            height: 100vh;
+            background-color: #232f3e;
+            color: white;
+            font-family: Arial, sans-serif;
+        }
+        #game-container {
+            box-shadow: 0 0 20px rgba(0,0,0,0.5);
+        }
+    </style>
+</head>
+<body>
+
+    <div id="game-container"></div>
+
+    <script>
+        const config = {
+            type: Phaser.AUTO,
+            width: 800,
+            height: 600,
+            parent: 'game-container',
+            physics: {
+                default: 'arcade',
+                arcade: { 
+                    gravity: { y: 300 },
+                    debug: false 
+                }
+            },
+            scene: { 
+                preload: preload, 
+                create: create, 
+                update: update 
+            }
+        };
+
+        // Global Variables
+        let player;
+        let cursors;
+        let knowledgeTips;
+        let uiText;
+        let isPaused = false;
+        let cloudBackground;
+        
+        // Gamification Variables
+        let budget = 1000;
+        let budgetText;
+        let bugs;
+        let timerEvent; // To stop the timer on win/loss
+        let goal; // The win condition
+
+        const game = new Phaser.Game(config);
+
+        function preload() {
+            // Environment & Character
+            this.load.image('sky', 'https://labs.phaser.io/assets/skies/space3.png');
+            this.load.image('platform', 'https://labs.phaser.io/assets/sprites/platform.png');
+            this.load.spritesheet('architect', 'https://labs.phaser.io/assets/sprites/dude.png', { frameWidth: 32, frameHeight: 48 });
+
+            // AWS Icons & Enemies
+            this.load.image('s3', 'https://img.icons8.com/color/48/amazon-s3.png'); 
+            this.load.image('ec2', 'https://img.icons8.com/color/48/amazon-ec2.png'); 
+            this.load.image('iam', 'https://img.icons8.com/fluency/48/user-shield.png');
+            this.load.image('bug', 'https://img.icons8.com/color/48/bug.png');
+            this.load.image('deploy', 'https://img.icons8.com/color/48/launched-rocket.png'); // Win flag
+        }
+
+        function create() {
+            // 1. Scrolling Background
+            cloudBackground = this.add.tileSprite(400, 300, 800, 600, 'sky');
+            
+            // 2. Platforms (Static Physics Group)
+            let platforms = this.physics.add.staticGroup();
+            
+            // Ground Level
+            platforms.create(400, 568, 'platform').setScale(2).refreshBody();
+            this.add.text(20, 580, 'Region: ap-south-2', { fontSize: '14px', fill: '#999' });
+
+            // Floating platforms (EC2 Instances)
+            platforms.create(600, 400, 'platform');
+            this.add.text(540, 410, 'VM: Mustafar', { fontSize: '12px', fill: '#999' });
+
+            platforms.create(150, 250, 'platform');
+            this.add.text(90, 260, 'VM: Coruscant', { fontSize: '12px', fill: '#999' });
+            
+            platforms.create(700, 150, 'platform');
+            this.add.text(640, 160, 'VM: Tatooine', { fontSize: '12px', fill: '#999' });
+
+            // 3. Player
+            player = this.physics.add.sprite(100, 450, 'architect');
+            player.setBounce(0.2);
+            player.setCollideWorldBounds(true);
+            this.physics.add.collider(player, platforms);
+
+            // 4. Animations
+            this.anims.create({
+                key: 'left',
+                frames: this.anims.generateFrameNumbers('architect', { start: 0, end: 3 }),
+                frameRate: 10,
+                repeat: -1
+            });
+            this.anims.create({
+                key: 'turn',
+                frames: [ { key: 'architect', frame: 4 } ],
+                frameRate: 20
+            });
+            this.anims.create({
+                key: 'right',
+                frames: this.anims.generateFrameNumbers('architect', { start: 5, end: 8 }),
+                frameRate: 10,
+                repeat: -1
+            });
+
+            // 5. AWS Knowledge Items (Collectibles)
+            knowledgeTips = this.physics.add.staticGroup();
+            
+            let s3_item = knowledgeTips.create(650, 520, 's3');
+            s3_item.setData('msg', 'S3 (Simple Storage Service):\nObject storage built to retrieve any amount of data from anywhere. Use it for images, videos, and backups!');
+
+            let ec2_item = knowledgeTips.create(600, 350, 'ec2');
+            ec2_item.setData('msg', 'EC2 (Elastic Compute Cloud):\nYour virtual server in the cloud! You can scale compute capacity up or down as your traffic changes.');
+
+            let iam_item = knowledgeTips.create(700, 100, 'iam');
+            iam_item.setData('msg', 'IAM (Identity and Access Management):\nThe bouncer of your AWS account. It strictly manages who gets in and what permissions they have.');
+
+            this.physics.add.overlap(player, knowledgeTips, showTip, null, this);
+
+            // 6. Win Condition (Deployment Rocket)
+            goal = this.physics.add.staticSprite(750, 100, 'deploy');
+            this.physics.add.overlap(player, goal, winGame, null, this);
+
+            // 7. Budget System & Timer
+            budgetText = this.add.text(16, 16, 'Cloud Budget: $' + budget, { 
+                fontSize: '24px', 
+                fill: '#fff',
+                backgroundColor: '#000',
+                padding: { x: 10, y: 5 }
+            }).setScrollFactor(0);
+
+            timerEvent = this.time.addEvent({ 
+                delay: 1000, 
+                callback: () => {
+                    if (!isPaused && budget > 0) {
+                        budget -= 10;
+                        budgetText.setText('Cloud Budget: $' + budget);
+                        if (budget <= 0) gameOver();
+                    }
+                }, 
+                loop: true 
+            });
+
+            // 8. Enemies (Security Vulnerabilities)
+            bugs = this.physics.add.group();
+            let bug1 = bugs.create(500, 500, 'bug');
+            bug1.setBounce(1);
+            bug1.setCollideWorldBounds(true);
+            bug1.setVelocityX(100); 
+
+            this.physics.add.collider(bugs, platforms);
+            this.physics.add.overlap(player, bugs, hitBug, null, this);
+
+            // 9. UI Pop-up System
+            uiText = this.add.text(400, 300, '', { 
+                fontSize: '18px', 
+                fill: '#ffffff', 
+                backgroundColor: '#ff9900',
+                color: '#232f3e',
+                padding: { x: 20, y: 20 },
+                align: 'center',
+                wordWrap: { width: 500 },
+                stroke: '#000000',
+                strokeThickness: 2
+            }).setOrigin(0.5).setVisible(false).setDepth(10);
+
+            cursors = this.input.keyboard.createCursorKeys();
+
+            // 10. Unpause on Spacebar
+            this.input.keyboard.on('keydown-SPACE', () => {
+                // Only unpause if it's a regular tip, not game over or win
+                if (isPaused && budget > 0 && uiText.text.includes("[Press SPACE")) {
+                    uiText.setVisible(false);
+                    isPaused = false;
+                    this.physics.resume();
+                }
+            });
+        }
+
+        // --- Interaction Functions ---
+
+        function showTip(player, item) {
+            uiText.setText(item.getData('msg') + "\n\n[Press SPACE to Continue]");
+            uiText.setStyle({ backgroundColor: '#ff9900' }); // Ensure AWS Orange
+            uiText.setVisible(true);
+            
+            isPaused = true;
+            this.physics.pause(); 
+            player.anims.play('turn'); 
+            
+            item.destroy(); 
+        }
+
+        function hitBug(player, bug) {
+            if (isPaused) return;
+
+            budget -= 200; 
+            budgetText.setText('Cloud Budget: $' + budget);
+
+            player.setTint(0xff0000); // Flash red
+            
+            this.physics.pause();
+            isPaused = true;
+
+            bug.destroy();
+
+            setTimeout(() => {
+                if (budget > 0) {
+                    player.clearTint();
+                    this.physics.resume();
+                    isPaused = false;
+                } else {
+                    gameOver();
+                }
+            }, 500);
+        }
+
+        function winGame(player, goalNode) {
+            if (isPaused) return;
+            
+            timerEvent.remove(); // Stop budget drain
+            uiText.setText("SUCCESS! ARCHITECTURE DEPLOYED.\n\nFinal Cloud Budget: $" + budget + "\n\n[Refresh Page to Play Again]");
+            uiText.setStyle({ backgroundColor: '#28a745' }); // Success Green
+            uiText.setVisible(true);
+            
+            this.physics.pause();
+            player.anims.play('turn');
+            player.setTint(0x00ff00); // Tint player green to celebrate
+            isPaused = true;
+        }
+
+        function gameOver() {
+            timerEvent.remove();
+            uiText.setText("GAME OVER!\nYou ran out of Cloud Budget.\n\n[Refresh Page to Restart]");
+            uiText.setStyle({ backgroundColor: '#ff0000' }); // Error Red
+            uiText.setVisible(true);
+            
+            this.physics.pause();
+            player.setTint(0xff0000);
+            isPaused = true;
+        }
+
+        function update() {
+            if (isPaused) return;
+
+            if (cursors.left.isDown) {
+                player.setVelocityX(-160);
+                player.anims.play('left', true);
+                cloudBackground.tilePositionX -= 0.5;
+            } 
+            else if (cursors.right.isDown) {
+                player.setVelocityX(160);
+                player.anims.play('right', true);
+                cloudBackground.tilePositionX += 0.5;
+            } 
+            else {
+                player.setVelocityX(0);
+                player.anims.play('turn');
+                cloudBackground.tilePositionX += 0.1;
+            }
+
+            if (cursors.up.isDown && player.body.touching.down) {
+                player.setVelocityY(-330);
+            }
+        }
+    </script>
+</body>
+</html>
