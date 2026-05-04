@@ -1,0 +1,15 @@
+apiVersion: s3.aws.upbound.io/v1beta1
+kind: Bucket
+metadata:
+  # Strict Naming: coe-dev-aps1-vader-net-[ResourceName]
+  name: coe-dev-aps1-vader-net-normandy-test
+spec:
+  forProvider:
+    region: ap-south-1  # Mumbai (aps1)
+    tags:
+      # Mandatory Governance Tags
+      Project: ps-coe-kamal-tattooine
+      Owner: Kamal
+      CreatedBy: Normandy-Station
+  providerConfigRef:
+    name: default
